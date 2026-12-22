@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Seuls ces deux comptes ont accès aux dossiers.
+    // Remplacez les deux adresses par les e-mails des comptes créés dans Firebase Authentication.
+    function autorise() {
+      return request.auth != null
+        && request.auth.token.email in ['alfred.tokpa@gmail.com', 'dametokpa001@gmail.com'];
+    }
+
+    // Dossiers clients : lecture, création, modification, suppression.
+    match /clients/{id} {
+      allow read, write: if autorise();
+    }
+
+    // Historique : on peut lire et ajouter, jamais modifier ni effacer.
+    match /journal/{id} {
+      allow read, create: if autorise();
+    }
+
+    // Noms affichés des deux utilisateurs : chacun écrit seulement sa propre fiche.
+    match /membres/{uid} {
+      allow read: if autorise();
+      allow write: if autorise() && request.auth.uid == uid;
+    }
+
+    // Tout le reste est interdit.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

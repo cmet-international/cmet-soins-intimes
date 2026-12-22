@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMET Soins Intimes — Suivi clients</title>
+<meta name="theme-color" content="#006668">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#0e1a1a);--card:light-dark(#fff,#152424);--ink:light-dark(#122222,#e8f1f0);--mut:light-dark(#5a6e6d,#9db3b1);--line:light-dark(#d8e2e1,#264040);--teal:#006668;--teal2:light-dark(#006668,#4fb3b0);--gold:#B8860B;--bord:#8a1c33;--red:light-dark(#b3261e,#ff8a80);--soft:light-dark(#e6f1f0,#1c3333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Carlito,Calibri,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}h2{font-size:24px}h3{font-size:18px;color:var(--teal2)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.p{background:var(--teal);color:#fff;border-color:var(--teal)}button.g{background:var(--gold);color:#fff;border-color:var(--gold)}button.d{color:var(--red)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+textarea{min-height:76px}select.pk{min-height:38px;font-size:14px;margin-bottom:4px;color:var(--teal2);border-style:dashed}label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--teal);color:#fff;padding:14px 16px 0}
+.hd{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:10px;align-items:center}.logo b{font-size:22px}.logo span{opacity:.8;font-size:14px;display:block}
+.mk{width:48px;height:48px;border-radius:50%;background:#fff;flex:none}
+nav{max-width:1100px;margin:12px auto 0;display:flex;gap:4px;overflow-x:auto}
+nav button{background:transparent;border:0;color:#fff;opacity:.75;border-radius:10px 10px 0 0;flex:none}
+nav button.on{background:var(--bg);color:var(--ink);opacity:1;font-weight:700}
+#bar{max-width:1100px;margin:0 auto;padding:8px 16px;font-size:14px;color:var(--mut)}
+#bar.w{color:var(--red)}
+main{max-width:1100px;margin:auto;padding:8px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.kpi b{font-size:40px;color:var(--teal2);display:block;line-height:1}.kpi span{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px;border-bottom:1px solid var(--line);cursor:pointer}
+.cl:hover{background:var(--soft)}.cl small{color:var(--mut)}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--teal2);font-weight:700}
+.tag.r{background:light-dark(#fde7e9,#3a1a1f);color:var(--red)}.tag.o{background:light-dark(#fbf1d9,#3a2f12);color:var(--gold)}
+.pb{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:var(--teal)}
+.al{padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:8px;margin:6px 0;cursor:pointer}
+.al.r{border-color:var(--red)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 12px}.tabs button{flex:none}.tabs .on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;color:var(--ink);font-size:16px;margin:0}.chk input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.yn{display:flex;gap:4px}.yn button{min-width:56px}.yn .y{background:var(--red);color:#fff;border-color:var(--red)}.yn .n{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ss{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.ss.done{border-left:5px solid var(--teal)}.ss.next{border-left:5px solid var(--gold)}
+.ss h4{margin:0;font-size:17px}.hint{font-size:14px;color:var(--mut)}
+.warn{color:var(--red);font-size:14px;font-weight:700;margin:4px 0}
+.ich{--c1:light-dark(#7cc4c1,#2f8f8b);--c2:light-dark(#9fb6e0,#4a6aa8)}
+.ileg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:0 0 10px}.ileg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.ib{display:grid;grid-template-columns:54px minmax(0,1fr) 80px;gap:8px;align-items:center;margin:0;padding:6px 4px;border-bottom:1px solid var(--line)}
+.ib.nx{background:light-dark(#fbf3df,#2e2a18);border-radius:6px}
+.ib b{font-size:15px}.ib small{font-size:11px;color:var(--mut)}.iv small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+.ibt{position:relative;height:22px;border-radius:5px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%,var(--soft)}
+.ibt .pr{position:absolute;top:3px;bottom:3px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:light-dark(#0b3b3b,#e8f1f0);white-space:nowrap;overflow:hidden}
+.ibt .pr.P1{background:var(--c1)}.ibt .pr.P2{background:var(--c2)}
+.ibt .at{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;box-shadow:0 0 0 1px #0004;border-radius:50%;border:2px solid var(--card);background:var(--gold)}
+.ibt .at.hi{background:var(--red)}.ibt .at.lo{background:#7a8a89}
+.iv{text-align:end;font-size:14px;font-weight:700}.iv.hi{color:var(--red)}.iv.lo{color:var(--mut)}
+.iax{display:grid;grid-template-columns:54px minmax(0,1fr) 80px;gap:8px;padding:0 4px;font-size:11px;color:var(--mut)}.iax div{position:relative;height:14px}.iax div span{position:absolute;transform:translateX(-50%)}
+.types{display:flex;flex-wrap:wrap;gap:6px}.types button{min-height:40px;padding:6px 10px;font-size:14px}.types .on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tol button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+#dlg{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:16px;z-index:9}
+#dlg .card{max-width:460px;width:100%}
+.mask{filter:blur(5px)}
+.bp{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}#s_bpm.r{color:var(--red);font-weight:700}#s_bpm.o{color:var(--gold);font-weight:700}#s_bpm.g{color:light-dark(#145c2e,#d8f3e1);background:light-dark(#d6efdf,#145c2e);border-left:5px solid #0f4d26;border-radius:8px;padding:8px 10px;font-weight:700}.bpg{color:light-dark(#145c2e,#7fd39c)}
+#affp{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:9}
+#affp .card{max-width:640px;width:100%;margin:0;border-radius:18px 18px 0 0}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.opt button{min-height:56px;border:2px solid var(--teal2);color:var(--teal2)}.opt button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+</style>
+<header>
+ <div class="hd">
+  <div class="logo"><img class="mk" src="logo.png" alt="Logo CMET"><div><b>CMET Soins Intimes</b><span>Suivi des programmes CMET Soins Intimes</span></div></div>
+  <div class="row"><button id="aff" style="color:#fff;background:transparent;border-color:#fff8">Affichage</button><button id="disc" style="color:#fff;background:transparent;border-color:#fff8">Mode discret : non</button></div>
+ </div>
+ <nav id="nav"><button data-v="dash" class="on">Tableau de bord</button><button data-v="list">Clients</button><button data-v="new">Nouveau dossier</button><button data-v="ref">Repères</button><button data-v="act">Activité</button><button data-v="save">Sauvegarde</button><button id="logout">Déconnexion</button></nav>
+</header>
+<div id="bar">Connexion…</div>
+<main id="app"><div class="card">Chargement…</div></main>
+<div id="affp"><div class="card"><h3>Affichage</h3><p class="hint">Réglage propre à cet appareil.</p>
+<label>Mode de l'écran</label><div class="opt" id="o_th"><button data-th="light">☀️ Jour</button><button data-th="dark">🌙 Nuit</button><button data-th="auto">⚙️ Auto (comme le téléphone)</button></div>
+<label>Taille du texte</label><div class="opt" id="o_fs"><button data-fs="1">Normal</button><button data-fs="1.15" style="font-size:19px">Grand</button><button data-fs="1.3" style="font-size:22px">Très grand</button></div>
+<button id="affx" style="width:100%;margin-top:16px">Fermer</button></div></div>
+<div id="login" style="display:none"><form id="flog" class="card" style="max-width:420px;margin:40px auto">
+ <h2>Connexion</h2><p class="hint">Accès réservé à la Direction du CMET.</p>
+ <label for="l_mail">E-mail</label><input id="l_mail" type="email" autocomplete="username" required>
+ <label for="l_pwd">Mot de passe</label><input id="l_pwd" type="password" autocomplete="current-password" required>
+ <p id="l_err" class="warn"></p><button class="p" type="submit" style="width:100%">Se connecter</button></form></div>
+<div id="dlg"><div class="card"><p id="dlgT"></p><div class="row"><button class="p" id="dlgY">Confirmer</button><button id="dlgN">Annuler</button></div></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+/* ===== Référentiel issu du Manuel officiel CMET Soins Intimes (mai 2026) et des fiches de suivi ===== */
+const TYPES=['Singleness','Basicmode','FM-None','FM-Change','FM-Sine','FM-Random','AM-Elevat','AM-Stairs','AM-Sine'];
+const PROG={
+ A:{n:'Programme A — Incontinence urinaire / Post-partum',court:'A · Incontinence',def:10,
+   s:[['P1',20,50],['P1',30,60],['P1',40,65],['P1',50,70],['P1',55,70],['P1',60,75],['P2',30,60],['P2',40,70],['P2',50,75],['P2',60,80]],
+   obj:['Réduction des fuites à l\'effort (toux, rire, sport)','Réduction des urgences urinaires','Incontinence mixte','Récupération post-accouchement','Renforcement du plancher pelvien','Suite à chirurgie pelvienne','Confort quotidien restauré'],
+   hyg:['Hydratation régulière : 1,5 L répartis dans la journée','Limiter les boissons diurétiques : café, thé, sodas, alcool','Aller aux toilettes à heure régulière, sans attendre l\'urgence','Exercices de Kegel quotidiens','Éviter de pousser sur le périnée (constipation, charges lourdes)','Hygiène posturale','Tenir un calendrier mictionnel'],
+   mt:[[4,'1 séance toutes les 4 semaines (fiche CMET : 4 à 6)'],[6,'1 séance toutes les 6 semaines'],[8,'1 séance toutes les 8 semaines'],[0,'Selon récidive des fuites uniquement']]},
+ B:{n:'Programme B — Performance masculine / Dysfonction érectile',court:'B · Performance',def:10,
+   s:[['P1',20,50],['P1',30,60],['P2',40,70],['P2',50,75],['P2',60,80],['P2',60,80],['P2',70,90],['P2',70,90],['P2',80,95],['P2',80,100]],
+   obj:['Amélioration de l\'érection','Endurance sexuelle','Circulation pelvienne','Tonicité pelvienne','Confiance personnelle','Suivi post-traitement médical'],
+   hyg:['Hydratation : 1,5 à 2 L d\'eau par jour','Sommeil : 7 à 8 h par nuit','Réduction du stress','Activité physique légère (3 fois/semaine min.)','Réduction de l\'alcool','Limitation du tabac','Exercices de Kegel quotidiens'],
+   mt:[[3,'1 séance toutes les 3 semaines (recommandé CMET)'],[4,'1 séance toutes les 4 semaines'],[6,'1 séance toutes les 6 semaines']]},
+ C:{n:'Programme C — Renforcement intime / Bien-être féminin',court:'C · Bien-être féminin',def:8,derive:true,
+   s:[['P1',20,50],['P1',30,60],['P2',40,70],['P2',50,75],['P2',60,80],['P2',60,80],['P2',70,90],['P2',70,90],['P2',80,95],['P2',80,100]],
+   obj:['Tonicité vaginale','Sensibilité intime','Confort intime','Circulation pelvienne','Confiance personnelle','Récupération post-accouchement'],
+   hyg:['Hydratation : 1,5 à 2 L d\'eau par jour','Sommeil : 7 à 8 h par nuit','Réduction du stress','Activité physique légère et régulière','Exercices de Kegel quotidiens'],
+   mt:[[4,'1 séance toutes les 4 semaines'],[6,'1 séance toutes les 6 semaines']]}
+};
+const CI=[['pace','Pacemaker ou dispositif électronique implanté'],['gros','Grossesse en cours (manuel, §7)'],['metal','Tige ou implant métallique dans la zone pelvienne'],['tum','Pathologie tumorale évolutive (cancer en traitement)'],['hem','Hémorragie active dans la zone pelvienne'],['epi','Antécédents d\'épilepsie ou troubles convulsifs'],['inf','Infection pelvienne ou urinaire aiguë'],['coag','Trouble grave de la coagulation']];
+const PRE=[['gros','Grossesse possible ou en cours'],['inf','Infection urinaire ou pelvienne, fièvre, saignement inhabituel'],['chg','Nouveau problème de santé, nouveau traitement ou implant depuis la dernière séance']];
+const TOL={F:['Faible','Réduire l\'intensité à la séance suivante.'],M:['Moyenne','Maintenir le rythme, surveiller.'],B:['Bonne','Possible d\'augmenter l\'intensité à la séance suivante.'],E:['Excellente','Possible d\'introduire un TYPE plus stimulant.']};
+function typeReco(proto,iProto){ // iProto = rang de la séance dans ce protocole (1..)
+ if(proto==='P1')return iProto<=2?'Singleness, Basicmode, FM-None':'FM-Change, FM-Sine (FM-Random léger si stagnation)';
+ if(proto==='P2')return iProto<=2?'FM-Sine, AM-Elevat':iProto<=6?'AM-Elevat, AM-Stairs':'FM-Random';
+ return 'AM-Sine (entretien)';
+}
+
+/* ===== réponses types (choisir ou saisir librement) ===== */
+const RES=['Rien de particulier','Sensation de picotements profonds','Contractions fortes mais supportables','Se sent plus tonique','Moins de fuites cette semaine','Meilleur contrôle urinaire','Meilleure endurance','Meilleure sensibilité intime','Confiance retrouvée','Courbatures légères le lendemain','Aucun changement ressenti pour l\'instant'];
+const FF=['Plusieurs fois par jour','1 fois par jour','Plusieurs fois par semaine','1 fois par semaine','Rarement'];
+const L={
+ f_prof:['Commerçant(e)','Enseignant(e)','Fonctionnaire','Ménagère','Agent de santé','Chauffeur','Pêcheur','Agriculteur / Agricultrice','Étudiant(e)','Retraité(e)','Entrepreneur','Cadre du privé','Militaire / Policier'],
+ f_adr:['Jacqueville — Quartier Mambé','Jacqueville — Centre','Jacqueville — village voisin','Dabou','Songon','Abidjan'],
+ f_ref:['Bouche-à-oreille','Ancien client CMET','Médecin','Sage-femme','Réseaux sociaux (Facebook)','WhatsApp','Campagne de prospection CMET','Personnel CMET','Affiche / flyer'],
+ f_autre:['Préparation à une grossesse future','Prévention après 50 ans','Entretien des résultats d\'un programme précédent'],
+ b_pb:c=>({A:['Fuites urinaires à l\'effort (toux, rire, sport)','Urgences urinaires fréquentes','Fuites mixtes (effort + urgences)','Faiblesse pelvienne post-partum','Relâchement pelvien'],
+  B:['Difficultés d\'érection','Baisse d\'endurance sexuelle','Fatigue intime','Baisse de tonicité pelvienne','Éjaculation précoce'],
+  C:['Relâchement vaginal','Baisse de sensibilité intime','Inconfort intime','Récupération post-accouchement','Baisse de tonicité pelvienne']})[c.programme],
+ b_anc:['Moins de 3 mois','3 à 6 mois','6 mois à 1 an','1 à 2 ans','2 à 5 ans','Plus de 5 ans','Depuis le dernier accouchement'],
+ b_int:['Quotidien','Plusieurs fois par semaine','Hebdomadaire','Occasionnel'],
+ b_type:['À l\'effort','Urgences','Mixte','Par regorgement'],
+ b_ff:FF, b_vol:['Gouttes','Modéré','Important'], b_prot:['0','1','2','3','4','5'],
+ b_acc:['Aucun accouchement','1 accouchement par voie basse','2 accouchements par voie basse','3 ou plus par voie basse','Césarienne(s)','Voie basse et césarienne','Avec complications (déchirure, épisiotomie)'],
+ b_ant:['Aucun antécédent notable','Hypertension artérielle','Diabète','Troubles de la prostate','Infections urinaires à répétition','Constipation chronique','Asthme'],
+ b_chir:['Aucune','Césarienne','Hystérectomie','Chirurgie de la prostate','Cure de prolapsus','Chirurgie d\'incontinence (bandelette)','Cure de hernie'],
+ b_dl:['Aucune','Légères à l\'effort','Pendant les rapports','Douleurs chroniques du bas-ventre'],
+ b_neuro:['Aucun','Neuropathie','Antécédent d\'AVC','Sclérose en plaques','Lésion de la moelle épinière'],
+ b_trt:['Aucun','Antihypertenseur','Antidiabétique','Traitement de la prostate','Anticoagulant (vérifier la coagulation)','Traitement hormonal'],
+ k_th:['Alfred Géraud TOKPA'],
+ k_ou:['Classeur Soins Intimes — bureau de la direction','Armoire fermée à clé — direction'],
+ s_obs:['Contraction profonde et nette','Respiration normale, client détendu','Légère crispation : intensité réduite','Positionnement corrigé en cours de séance','Contractions faibles : position vérifiée','Fatigue en fin de séance','TYPE changé en cours de séance','Séance écourtée (tolérance)'],
+ s_res:RES, s_eff:['Aucun','Courbatures légères','Spasmes temporaires','Rougeurs locales'],
+ e_2:RES,e_4:RES,e_6:RES,e_f:RES,
+ e_ff:['Aucune fuite',...FF], e_vol:['Aucune fuite','Gouttes','Modéré','Important'], e_prot:['0','1','2','3'],
+ e_app:['Nettement amélioré','Amélioré','Légèrement amélioré','Inchangé','Aggravé']
+};
+function pk(id){let o=L[id];if(typeof o==='function')o=o(S.draft||{});if(!o||!o.length)return'';
+ return `<select class="pk" data-pk="${id}" aria-label="Réponses types"><option value="">▾ Choisir une réponse type (ou écrire ci-dessous)</option>${o.map(x=>`<option>${E(x)}</option>`).join('')}</select>`}
+/* ===== tension artérielle (classification ESC/ESH, adulte, mesure au cabinet) ===== */
+// accepte la notation courante en cmHg (12/8) comme en mmHg (120/80)
+const mm=v=>{v=parseFloat(String(v??'').replace(',','.'));return!v?0:v<=30?Math.round(v*10):v};
+const bpTxt=(sy,di)=>{const a=mm(sy),b=mm(di);return a&&b?(a/10).toLocaleString('fr-FR')+'/'+(b/10).toLocaleString('fr-FR')+' cmHg ('+a+'/'+b+' mmHg)':''};
+function bpCls(sy,di){sy=mm(sy);di=mm(di);if(!sy||!di)return null;
+ if(sy>=180||di>=110)return['r','Hypertension sévère (grade 3, ≥ 18/11) : ne pas démarrer la séance, orienter vers un médecin.','Hypertension sévère'];
+ if(sy<90||di<60)return['r','Tension basse (< 9/6) : vérifier l\'état du client avant toute séance.','Tension basse'];
+ if(sy>=160||di>=100)return['o','Hypertension modérée (grade 2, 16-17,9 / 10-10,9) : recommander un avis médical.','Hypertension modérée'];
+ if(sy>=140||di>=90)return['o','Hypertension légère (grade 1, 14-15,9 / 9-9,9) : à surveiller.','Hypertension légère'];
+ if(sy>=130||di>=85)return['g','Normale haute (13-13,9 / 8,5-8,9) : séance possible.','Normale haute'];
+ if(sy>=120||di>=80)return['g','Normale (12-12,9 / 8-8,4) : séance possible.','Normale'];
+ return['g','Optimale (< 12/8) : séance possible.','Optimale']}
+/* ===== utilitaires ===== */
+const $=i=>document.getElementById(i);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fd=s=>{const d=pd(s);return d?d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}):'—'};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const diff=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
+const uid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let disc=false;try{disc=localStorage.getItem('cmetsi-disc')==='1'}catch(e){}
+const nm=c=>disc?(c.nom||'?').split(/\s+/).map(w=>w[0]||'').join('.').toUpperCase()+'.':(c.nom||'Sans nom');
+
+/* ===== stockage : base partagée (propriétaire + DG) ou repli local ===== */
+let db=null,mode='wait',clients=[];
+const S={view:'dash',id:null,tab:'bilan',draft:null,editN:null,q:''};
+function setBar(t,w){const b=$('bar');b.textContent=t;b.className=w?'w':''}
+const LKEY='cmetsi-local';
+function localLoad(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}}
+function localSave(){try{localStorage.setItem(LKEY,JSON.stringify(clients))}catch(e){setBar('Impossible d\'enregistrer sur cet appareil.',1)}}
+/* ===== historique des modifications (auteur = compte connecté) ===== */
+let USER=null,ME='';
+const NOMS={};
+USER={profiles:async ids=>{const out={};for(const i of ids){if(!(i in NOMS)){try{const d=await db.doc('membres/'+i).get();NOMS[i]=d.exists?d.data().nom:''}catch(x){NOMS[i]=''}}out[i]={name:NOMS[i]}}return out}};
+const LAB={nom:'Nom',age:'Âge',sexe:'Sexe',tel:'Téléphone',prof:'Profession',adr:'Adresse',ref:'Référé par',programme:'Programme',format:'Format',freq:'Fréquence',debut:'Date de début',just:'Justification du protocole',obj:'Objectifs',autreObj:'Autre objectif',
+ 'bilan.pb':'Problème principal','bilan.anc':'Ancienneté','bilan.int':'Intensité/fréquence','bilan.type':'Type d\'incontinence','bilan.ff':'Fréquence des fuites','bilan.vol':'Volume des fuites','bilan.prot':'Protections/jour','bilan.acc':'Antécédents obstétricaux','bilan.ant':'Antécédents médicaux','bilan.chir':'Chirurgie pelvienne','bilan.dl':'Douleurs pelviennes','bilan.neuro':'Antécédents neurologiques','bilan.trt':'Traitement en cours','bilan.med':'Consultation médicale',
+ 'consent.signe':'Consentement signé','consent.date':'Date du consentement','consent.th':'Thérapeute (consentement)','consent.ou':'Rangement du consentement','maint.sem':'Fréquence d\'entretien','maint.prochaine':'Prochain entretien',hyg:'Hygiène de vie',
+ 'evol.s2':'Évolution après 2 séances','evol.s4':'Évolution après 4 séances','evol.s6':'Évolution après 6 séances','evol.fin':'Évolution fin','evol.sig':'Fiche de fin signée','evol.ff':'Fuites à la fin','evol.vol':'Volume à la fin','evol.prot':'Protections à la fin','evol.app':'Appréciation du client'};
+const SLAB={date:'date',int:'intensité',types:'TYPE',tol:'tolérance',pos:'positionnement',obs:'observation',res:'ressenti',eff:'effets',sys:'systolique',dia:'diastolique',pls:'pouls',op:'opérateur',opId:'opérateur (compte)',pre:'vérification avant séance'};
+const vs=v=>{if(v==null||v==='')return'(vide)';if(v===true)return'oui';if(v===false)return'non';if(Array.isArray(v))return v.join(', ')||'(vide)';if(typeof v==='object')return Object.entries(v).map(([k,x])=>k+':'+vs(x)).join(' ');return String(v).slice(0,80)};
+function diffC(a,b){const ch=[];a=a||{};
+ const top=Object.keys(LAB).filter(k=>!k.includes('.'));
+ for(const k of top)if(vs(a[k])!==vs(b[k]))ch.push([LAB[k],vs(a[k]),vs(b[k])]);
+ for(const g of ['bilan','consent','evol','maint'])for(const k of Object.keys(LAB).filter(x=>x.startsWith(g+'.'))){const f=k.split('.')[1];if(vs(a[g]?.[f])!==vs(b[g]?.[f]))ch.push([LAB[k],vs(a[g]?.[f]),vs(b[g]?.[f])])}
+ for(const [k,l] of CI)if(vs(a.ci?.[k])!==vs(b.ci?.[k]))ch.push(['Contre-indication : '+l,vs(a.ci?.[k]),vs(b.ci?.[k])]);
+ const key=x=>(x.ent?'Entretien ':'Séance ')+x.n,ma=new Map((a.seances||[]).filter(x=>x.date).map(x=>[key(x),x])),mb=new Map((b.seances||[]).filter(x=>x.date).map(x=>[key(x),x]));
+ for(const [k,x] of mb){const o=ma.get(k);if(!o){ch.push([k,'—','saisie ('+fd(x.date)+', '+vs(x.int)+' %, TA '+vs(x.sys)+'/'+vs(x.dia)+', opérateur '+(x.opId?'compte':vs(x.op))+')']);continue}
+  for(const f of Object.keys(SLAB))if(vs(o[f])!==vs(x[f]))ch.push([k+' — '+SLAB[f],vs(o[f]),vs(x[f])])}
+ for(const k of ma.keys())if(!mb.has(k))ch.push([k,'saisie','effacée']);
+ return ch}
+const JKEY='cmetsi-journal';
+/* ===== file d'attente : enregistrements gardés sur l'appareil si le réseau coupe ===== */
+let Q=[];const qBar=()=>{},flush=async()=>{},overlay=l=>l;
+async function wr(o){const data=o.data&&JSON.parse(JSON.stringify(o.data));
+ const p=o.k==='del'?db.doc(o.path).delete():db.doc(o.path).set(data);
+ p.catch(x=>setBar('Échec d\'enregistrement : '+(x.code==='permission-denied'?'accès refusé (compte non autorisé)':x.message||x),1));
+ return true}
+async function journal(cid,nom,what,ch){const e={cid,nom:nom||'',t:new Date().toISOString(),by:ME||'',what,ch:ch||[]};
+ if(mode==='db'){await wr({k:'set',path:'journal/j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),data:e})}
+ else{try{const l=JSON.parse(localStorage.getItem(JKEY)||'[]');l.push(e);localStorage.setItem(JKEY,JSON.stringify(l.slice(-2000)))}catch(x){}}}
+async function save(c,what){
+ const old=clients.find(x=>x.id===c.id);const ch=diffC(old?JSON.parse(JSON.stringify(old)):null,c);
+ c.maj=new Date().toISOString();
+ const i=clients.findIndex(x=>x.id===c.id);if(i>=0)clients[i]=c;else clients.push(c);
+ if(mode==='db'){await wr({k:'set',path:'clients/'+c.id,data:c});if(navigator.onLine===false)setBar('⏳ Enregistré sur cet appareil (hors ligne) : envoi automatique au retour du réseau.',1)}
+ else{localSave();setBar('Enregistré sur cet appareil uniquement (mode local).',mode!=='db')}
+ if(what||ch.length)await journal(c.id,c.nom,what||(old?'Modification':'Création du dossier'),old?ch:[]);
+}
+async function remove(id){
+ const o=clients.find(c=>c.id===id);await journal(id,o?.nom,'Suppression du dossier',[]);
+ clients=clients.filter(c=>c.id!==id);
+ if(mode==='db')await wr({k:'del',path:'clients/'+id});else localSave();
+}
+function startLocal(why){mode='local';clients=localLoad();loadBk();setBar(why+' Mode local : les dossiers restent sur cet appareil et ne sont pas partagés avec la DG.',1);render()}
+/* ===== Firebase : connexion et synchronisation ===== */
+let unsub=null;
+function showLogin(on){$('login').style.display=on?'block':'none';for(const el of [document.querySelector('header'),$('bar'),$('app')])el.style.display=on?'none':''}
+(()=>{
+ const cfg=window.CMET_FIREBASE;
+ if(!window.firebase||!cfg||!cfg.apiKey||cfg.apiKey.startsWith('À_')){startLocal('Firebase non configuré (fichier config.js).');return}
+ firebase.initializeApp(cfg);db=firebase.firestore();
+ db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+ const auth=firebase.auth();
+ $('flog').addEventListener('submit',async e=>{e.preventDefault();$('l_err').textContent='';
+  try{await auth.signInWithEmailAndPassword($('l_mail').value.trim(),$('l_pwd').value)}catch(x){$('l_err').textContent='Connexion refusée : vérifiez l\'e-mail et le mot de passe.'}});
+ $('logout').addEventListener('click',async()=>{if(await ask('Se déconnecter de cet appareil ?')){await auth.signOut();location.reload()}});
+ auth.onAuthStateChanged(async u=>{
+  if(unsub){unsub();unsub=null}
+  if(!u){mode='wait';showLogin(true);return}
+  showLogin(false);ME=u.uid;
+  const nom=u.displayName||u.email;NOMS[u.uid]=nom;
+  db.doc('membres/'+u.uid).set({nom,email:u.email}).catch(()=>{});
+  unsub=db.collection('clients').onSnapshot({includeMetadataChanges:true},snap=>{
+   const first=mode!=='db';mode='db';
+   setBar((snap.metadata.hasPendingWrites?'⏳ Modifications en attente de réseau : gardées sur cet appareil, envoyées dès le retour de la connexion. ':'✓ Synchronisé. ')+'Connecté : '+nom);
+   if(first)loadBk();
+   clients=snap.docs.map(d=>({...d.data(),id:d.id}));
+   if(!(S.view==='file'&&S.draft)&&S.editN===null)render();
+  },err=>startLocal('Accès refusé à la base ('+(err.code==='permission-denied'?'compte non autorisé dans les règles Firebase':err.message)+').'));
+ });
+})();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ===== calculs ===== */
+function plan(c){const p=PROG[c.programme];return p.s.slice(0,c.format||p.def)}
+function ciState(c){const v=c.ci||{};if(CI.some(([k])=>v[k]===true))return'bloque';if(CI.some(([k])=>v[k]!==false))return'incomplet';return'ok'}
+function done(c){return(c.seances||[]).filter(s=>s.date)}
+function statut(c){
+ const ci=ciState(c);
+ if(ci==='bloque')return['Contre-indication','r'];
+ if(ci==='incomplet'||!c.consent?.signe)return['Dossier incomplet','o'];
+ const n=done(c).filter(s=>!s.ent).length;
+ if(n>=plan(c).length)return['Entretien',''];
+ return[n?'En cours · séance '+(n+1):'À démarrer',''];
+}
+function lastDate(c){const d=done(c).map(s=>s.date).sort();return d[d.length-1]||null}
+function nextMaint(c){
+ if(c.maint?.prochaine)return c.maint.prochaine;
+ const w=+c.maint?.sem;const ld=lastDate(c);
+ if(w&&ld&&done(c).filter(s=>!s.ent).length>=plan(c).length)return addDays(ld,w*7);
+ return null;
+}
+let LASTBK=null;
+async function loadBk(){try{let l=[];if(mode==='db'){const q=await db.collection('journal').where('cid','==','_backup').get();l=q.docs.map(d=>d.data())}else l=JSON.parse(localStorage.getItem(JKEY)||'[]').filter(e=>e.cid==='_backup');
+ LASTBK=l.map(e=>e.t).sort().pop()||'';if(S.view==='dash')render()}catch(x){}}
+function alerts(){
+ const t=today(),out=[];
+ if(clients.length&&LASTBK!==null){const k=LASTBK?diff(t,LASTBK.slice(0,10)):null;if(k===null||k>7)out.push(['r',null,k===null?'Aucune sauvegarde n\'a encore été faite : onglet « Sauvegarde ».':'Dernière sauvegarde il y a '+k+' jours : faites-en une (onglet « Sauvegarde »).'])}
+ for(const c of clients){
+  const st=statut(c)[0],ci=ciState(c);
+  if(ci==='bloque')out.push(['r',c,'Contre-indication déclarée : orientation médicale, aucune séance.']);
+  else if(ci==='incomplet')out.push(['o',c,'Contre-indications non vérifiées : aucune séance possible.']);
+  else if(!c.consent?.signe)out.push(['o',c,'Consentement éclairé non enregistré.']);
+  const d=done(c);const l=d[d.length-1];
+  if(l&&l.tol==='F')out.push(['o',c,'Tolérance faible à la dernière séance : réduire l\'intensité.']);
+  if(l&&l.sys){const b=bpCls(l.sys,l.dia);if(b&&(b[0]==='r'||b[0]==='o'))out.push([b[0],c,'Dernière tension '+bpTxt(l.sys,l.dia)+' : '+b[1]])}
+  if(st.startsWith('En cours')){const ld=lastDate(c);if(ld&&diff(t,ld)>10)out.push(['o',c,'Aucune séance depuis '+diff(t,ld)+' jours : régularité du programme compromise.'])}
+  const m=nextMaint(c);if(m&&st==='Entretien'){const k=diff(m,t);if(k<=7)out.push([k<0?'r':'o',c,k<0?'Entretien en retard de '+(-k)+' j (prévu '+fd(m)+').':'Entretien prévu le '+fd(m)+'.'])}
+ }
+ return out;
+}
+
+/* ===== rendu ===== */
+function nav(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view||(S.view==='file'&&b.dataset.v==='list')))}
+function render(){nav();const a=$('app');
+ if(mode==='wait'){a.innerHTML='<div class="card">Connexion à la base partagée…</div>';return}
+ a.innerHTML=({dash:vDash,list:vList,new:vNew,file:vFile,ref:vRef,save:vSave,act:vAct}[S.view]||vDash)();bpLive();fillNames();
+ snapHot();
+}
+function vDash(){
+ const t=today(),act=clients.filter(c=>statut(c)[0].startsWith('En cours')||statut(c)[0]==='À démarrer');
+ const wk=clients.reduce((n,c)=>n+done(c).filter(s=>{const k=diff(t,s.date);return k>=0&&k<7}).length,0);
+ const ent=clients.filter(c=>statut(c)[0]==='Entretien').length;
+ const al=alerts();
+ return `<h2>Tableau de bord</h2>
+ <div class="grid"><div class="card kpi"><b>${act.length}</b><span>clients en programme</span></div>
+ <div class="card kpi"><b>${wk}</b><span>séances ces 7 derniers jours</span></div>
+ <div class="card kpi"><b>${ent}</b><span>clients en entretien</span></div>
+ <div class="card kpi"><b style="color:${al.length?'var(--gold)':'var(--teal2)'}">${al.length}</b><span>points d'attention</span></div></div>
+ <div class="card"><h3>Points d'attention</h3>${al.length?al.map(([k,c,m])=>c?`<div class="al ${k}" data-open="${E(c.id)}"><b>${E(nm(c))}</b> — ${E(m)}</div>`:`<div class="al ${k}" data-go="save"><b>Sauvegarde</b> — ${E(m)}</div>`).join(''):'<p class="hint">Rien à signaler.</p>'}</div>
+ <div class="card"><h3>Programmes en cours</h3>${act.length?act.map(rowC).join(''):'<p class="hint">Aucun programme en cours. Créez un dossier dans « Nouveau dossier ».</p>'}</div>`;
+}
+function rowC(c){const [st,k]=statut(c),p=plan(c).length,n=Math.min(done(c).filter(s=>!s.ent).length,p);
+ return `<div class="cl" data-open="${E(c.id)}"><div><b>${E(nm(c))}</b><br><small>${E(PROG[c.programme]?.court)} · ${n}/${p} séances · dernière : ${fd(lastDate(c))}</small><div class="pb"><i style="width:${p?n/p*100:0}%"></i></div></div><div><span class="tag ${k}">${E(st)}</span></div></div>`}
+function vList(){
+ const q=S.q.toLowerCase();const l=clients.filter(c=>!q||(c.nom||'').toLowerCase().includes(q)||(c.tel||'').includes(q)).sort((a,b)=>(a.nom||'').localeCompare(b.nom||''));
+ return `<h2>Clients (${clients.length})</h2><div class="card"><input id="q" placeholder="Rechercher un nom ou un téléphone" value="${E(S.q)}" aria-label="Rechercher"></div>
+ <div class="card" style="padding:0">${l.length?l.map(rowC).join(''):'<p class="hint" style="padding:16px">Aucun dossier.</p>'}</div>`;
+}
+function vNew(){
+ return `<h2>Nouveau dossier</h2><form id="fnew" class="card">
+ <h3>1. Identification</h3><div class="grid">
+ <div><label for="n_nom">Nom et prénoms *</label><input id="n_nom" required></div>
+ <div><label for="n_sexe">Sexe</label><select id="n_sexe"><option value="">—</option><option>Femme</option><option>Homme</option></select></div>
+ <div><label for="n_age">Âge</label><input id="n_age" type="number" min="16" max="110"></div>
+ <div><label for="n_tel">Téléphone</label><input id="n_tel" type="tel"></div>
+ <div><label for="n_prof">Profession</label>${pk('f_prof').replace('data-pk="f_prof"','data-pk="n_prof"')}<input id="n_prof"></div>
+ <div><label for="n_adr">Adresse</label>${pk('f_adr').replace('data-pk="f_adr"','data-pk="n_adr"')}<input id="n_adr"></div>
+ <div><label for="n_ref">Référé par</label>${pk('f_ref').replace('data-pk="f_ref"','data-pk="n_ref"')}<input id="n_ref"></div></div>
+ <h3 style="margin-top:18px">2. Programme envisagé</h3><div class="grid">
+ <div><label for="n_prog">Programme</label><select id="n_prog">${Object.entries(PROG).map(([k,p])=>`<option value="${k}">${E(p.n)}</option>`).join('')}</select></div>
+ <div><label for="n_fmt">Format</label><select id="n_fmt"><option value="">Par défaut du programme</option><option value="8">8 séances (standard)</option><option value="10">10 séances (premium CMET)</option></select></div>
+ <div><label for="n_freq">Fréquence</label><select id="n_freq"><option value="2">2 séances / semaine</option><option value="3">3 séances / semaine</option></select></div>
+ <div><label for="n_deb">Date de début</label><input id="n_deb" type="date" value="${today()}"></div></div>
+ <p class="hint">Le choix du protocole découle du bilan initial, jamais du désir du client (manuel, §5). Vous pourrez le modifier après le bilan.</p>
+ <div class="row"><button class="p" type="submit">Créer le dossier et passer au bilan</button></div></form>`;
+}
+function vFile(){
+ const c=S.draft;if(!c)return'<div class="card">Dossier introuvable.</div>';
+ const [st,k]=statut(c);
+ const tabs=[['bilan','Bilan'],['ci','Contre-indications & consentement'],['seances','Séances'],['evol','Évolution'],['maint','Hygiène & entretien'],['hist','Historique']];
+ return `<div class="row" style="justify-content:space-between"><button id="back">← Clients</button><span class="tag ${k}">${E(st)}</span></div>
+ <h2 style="margin-top:12px" class="${disc?'mask':''}">${E(c.nom||'Sans nom')}</h2>
+ <p class="hint">${E(PROG[c.programme].n)} · ${plan(c).length} séances · ${c.freq||2}/semaine · début ${fd(c.debut)}${c.tel?' · '+E(c.tel):''}</p>
+ <div class="tabs">${tabs.map(([v,l])=>`<button data-tab="${v}" class="${S.tab===v?'on':''}">${l}</button>`).join('')}</div>
+ ${({bilan:tBilan,ci:tCI,seances:tSeances,evol:tEvol,maint:tMaint,hist:tHist}[S.tab])(c)}`;
+}
+const fld=(id,l,v,t)=>`<div><label for="${id}">${l}</label>${pk(id)}${t==='ta'?`<textarea id="${id}" data-f>${E(v)}</textarea>`:`<input id="${id}" data-f value="${E(v)}" ${t?'type="'+t+'"':''}>`}</div>`;
+function tBilan(c){const b=c.bilan||{},p=PROG[c.programme];
+ return `<div class="card"><h3>Identification</h3><div class="grid">
+ ${fld('f_nom','Nom et prénoms',c.nom)}${fld('f_age','Âge',c.age,'number')}${fld('f_tel','Téléphone',c.tel,'tel')}${fld('f_prof','Profession',c.prof)}${fld('f_adr','Adresse',c.adr)}${fld('f_ref','Référé par',c.ref)}
+ <div><label for="f_sexe">Sexe</label><select id="f_sexe" data-f>${['','Femme','Homme'].map(o=>`<option ${c.sexe===o?'selected':''}>${o}</option>`).join('')}</select></div></div></div>
+ <div class="card"><h3>Programme retenu</h3><div class="grid">
+ <div><label for="f_prog">Programme</label><select id="f_prog" data-f>${Object.entries(PROG).map(([k,x])=>`<option value="${k}" ${c.programme===k?'selected':''}>${E(x.n)}</option>`).join('')}</select></div>
+ <div><label for="f_fmt">Format</label><select id="f_fmt" data-f><option value="8" ${c.format==8?'selected':''}>8 séances</option><option value="10" ${c.format==10?'selected':''}>10 séances</option></select></div>
+ <div><label for="f_freq">Fréquence</label><select id="f_freq" data-f><option value="2" ${c.freq!=3?'selected':''}>2 / semaine</option><option value="3" ${c.freq==3?'selected':''}>3 / semaine</option></select></div>
+ ${fld('f_deb','Date de début',c.debut,'date')}</div>
+ ${done(c).length?'<p class="warn">Des séances sont déjà enregistrées : changer de programme ou de format renumérote le plan.</p>':''}
+ <label for="f_just">Justification écrite du choix de protocole (obligatoire, manuel §6)</label><textarea id="f_just" data-f>${E(c.just)}</textarea></div>
+ <div class="card"><h3>Objectifs du client</h3>${p.obj.map((o,i)=>`<label class="chk"><input type="checkbox" data-obj="${i}" ${(c.obj||[]).includes(o)?'checked':''}> ${E(o)}</label>`).join('')}
+ ${fld('f_autre','Autre objectif',c.autreObj)}</div>
+ <div class="card"><h3>Bilan initial</h3><div class="grid">
+ ${fld('b_pb','Problème principal',b.pb,'ta')}${fld('b_anc','Ancienneté du problème',b.anc)}${fld('b_int','Intensité / fréquence (quotidien, hebdo, occasionnel)',b.int)}
+ ${c.programme==='A'?`${fld('b_type','Type d\'incontinence',b.type)}
+ ${fld('b_ff','Fréquence des fuites (par jour / semaine)',b.ff)}
+ ${fld('b_vol','Volume des fuites',b.vol)}
+ ${fld('b_prot','Protections utilisées par jour',b.prot)}`:''}
+ ${c.sexe!=='Homme'?fld('b_acc','Antécédents obstétricaux (nombre, voie, complications)',b.acc):''}
+ ${fld('b_ant','Antécédents médicaux',b.ant,'ta')}${fld('b_chir','Chirurgie pelvienne antérieure (type, date, suites)',b.chir)}${fld('b_dl','Douleurs pelviennes (localisation, intensité)',b.dl)}${fld('b_neuro','Antécédents neurologiques',b.neuro)}${fld('b_trt','Traitement médical en cours',b.trt)}
+ <div><label for="b_med">Consultation médicale préalable</label><select id="b_med" data-f>${['','Oui','Non'].map(o=>`<option ${b.med===o?'selected':''}>${o}</option>`).join('')}</select></div>
+ </div></div>${saveBar()}`;
+}
+function tCI(c){const v=c.ci||{},s=ciState(c);
+ return `<div class="card"><h3>Vérification des contre-indications</h3><p class="hint">Une seule réponse « Oui » interdit toute séance. En cas de doute, ne pas traiter et orienter vers un médecin.</p>
+ ${CI.map(([k,l])=>`<div class="ci"><span>${E(l)}</span><div class="yn"><button data-ci="${k}" data-v="1" class="${v[k]===true?'y':''}">Oui</button><button data-ci="${k}" data-v="0" class="${v[k]===false?'n':''}">Non</button></div></div>`).join('')}
+ <p style="margin-top:12px" class="${s==='ok'?'':'warn'}">${s==='ok'?'✓ Aucune contre-indication détectée : le programme peut être engagé.':s==='bloque'?'Contre-indication détectée : orientation vers un médecin obligatoire, aucune séance.':'Vérification incomplète : répondez à chaque ligne.'}</p></div>
+ <div class="card"><h3>Consentement éclairé</h3><p class="hint">Le client signe la fiche papier après explication du programme (principe HIFEM, sensations, résultats progressifs, contre-indications). Enregistrez ici qu'elle est signée et où elle est rangée.</p>
+ <label class="chk"><input type="checkbox" id="k_sig" data-f ${c.consent?.signe?'checked':''}> Consentement signé par le client et le thérapeute</label>
+ <div class="grid">${fld('k_date','Date de signature',c.consent?.date,'date')}${fld('k_th','Thérapeute',c.consent?.th)}${fld('k_ou','Rangement de la fiche papier',c.consent?.ou)}</div></div>${saveBar()}`;
+}
+function tSeances(c){
+ const pl=plan(c),ss=c.seances||[],ok=ciState(c)==='ok'&&c.consent?.signe;
+ let p1=0,p2=0;const rows=pl.map((x,i)=>{const r=x[0]==='P1'?++p1:++p2;return{n:i+1,proto:x[0],lo:x[1],hi:x[2],reco:typeReco(x[0],r),...(ss.find(s=>s.n===i+1&&!s.ent)||{})}});
+ const ent=ss.filter(s=>s.ent);
+ const nextN=(rows.find(r=>!r.date)||{}).n;
+ return `${ok?'':'<div class="card warn">Séances bloquées : contre-indications à vérifier ou consentement manquant (onglet précédent).</div>'}
+ <div class="card ich"><h3>Intensité : cible et atteinte</h3>
+ <div class="ileg"><span><i style="background:var(--c1)"></i>Prévu P1</span><span><i style="background:var(--c2)"></i>Prévu P2</span><span><i style="background:var(--gold);border-radius:50%;width:10px"></i>Atteint dans la cible</span><span><i style="background:var(--red);border-radius:50%;width:10px"></i>Au-dessus</span><span><i style="background:#7a8a89;border-radius:50%;width:10px"></i>En dessous</span></div>
+ <div class="iax"><span></span><div>${[0,25,50,75,100].map(v=>`<span style="left:${v}%">${v}</span>`).join('')}</div><span style="text-align:end">%</span></div>
+ ${rows.map(r=>{const has=r.int!=null&&r.int!=='',v=+r.int,st=!has?'':v>r.hi?'hi':v<r.lo?'lo':'';
+  return `<div class="ib ${r.n===nextN?'nx':''}"><span><b>S${r.n}</b> <small>${r.proto}</small></span>
+  <div class="ibt"><div class="pr ${r.proto}" style="left:${r.lo}%;width:${r.hi-r.lo}%"></div>${has?`<div class="at ${st}" style="left:${Math.min(Math.max(v,0),100)}%" title="Atteint : ${v} %"></div>`:''}</div>
+  <span class="iv ${st}">${has?v+' %':r.n===nextN?'à faire':'—'}<small>cible ${r.lo}–${r.hi}</small></span></div>`}).join('')}
+ <p class="hint" style="margin-top:8px">${(()=>{const d=rows.filter(r=>r.int!=null&&r.int!=='');if(!d.length)return'Aucune séance saisie.';const h=d.filter(r=>+r.int>r.hi).length,l=d.filter(r=>+r.int<r.lo).length;return d.length+' séance(s) saisie(s) · '+(d.length-h-l)+' dans la cible'+(h?' · '+h+' au-dessus':'')+(l?' · '+l+' en dessous':'')})()}</p></div>
+ ${PROG[c.programme].derive?'<p class="hint">Programme C : les intensités par séance ne figurent pas dans le manuel (seul le découpage 2 × P1 + 6 × P2 y est). Elles reprennent ici celles du programme B, à valider.</p>':''}
+ ${rows.map(r=>sessCard(c,r,ok,r.n===nextN)).join('')}
+ <div class="card"><h3>Séances d'entretien</h3>${ent.map(s=>sessCard(c,{...s,proto:s.proto||'P2',reco:'AM-Sine'},ok,false)).join('')||'<p class="hint">Aucune.</p>'}
+ ${ok?'<button id="addEnt" class="g">Ajouter une séance d\'entretien</button>':''}</div>`;
+}
+function sessCard(c,r,ok,isNext){
+ const key=r.ent?'e'+r.n:'s'+r.n,ed=S.editN===key;
+ const head=`<div class="row" style="justify-content:space-between"><h4>${r.ent?'Entretien '+r.n:'Séance '+r.n} · ${r.proto}${r.lo!=null?' · prévu '+r.lo+' → '+r.hi+' %':''}</h4>${r.date?`<span class="tag">${fd(r.date)}</span>`:isNext?'<span class="tag o">Prochaine</span>':''}</div>`;
+ if(!ed){return `<div class="ss ${r.date?'done':isNext?'next':''}">${head}
+  ${r.date?`<p style="margin:6px 0">TYPE : <b>${E((r.types||[]).join(', ')||'—')}</b> · atteinte <b>${E(r.int??'—')} %</b> · tolérance <b>${E(TOL[r.tol]?.[0]||'—')}</b>${r.pos?'':' · <span class="warn">positionnement non coché</span>'}</p><p class="hint" style="margin:0">Opérateur : <b>${r.opId?'<span data-uid="'+E(r.opId)+'">…</span>':E(r.op||'non noté')}</b> · tension avant séance : <b>${r.sys?E(bpTxt(r.sys,r.dia)):'non saisie'}</b>${r.sys&&bpCls(r.sys,r.dia)?' · appréciation : <b class="'+(bpCls(r.sys,r.dia)[0]==='g'?'bpg':bpCls(r.sys,r.dia)[0]==='r'?'warn':'')+'">'+E(bpCls(r.sys,r.dia)[2])+'</b>':''}${r.pls?' · pouls '+E(r.pls)+'/min':''}</p>${r.obs?`<p class="hint">Obs. : ${E(r.obs)}</p>`:''}${r.res?`<p class="hint">Ressenti : « ${E(r.res)} »</p>`:''}${r.eff?`<p class="hint">Effets : ${E(r.eff)}</p>`:''}`:`<p class="hint">TYPE recommandés : ${E(r.reco)}</p>`}
+  ${ok?`<button data-edit="${key}">${r.date?'Modifier':'Saisir la séance'}</button>`:''}</div>`}
+ const d=S.sess;const prev=prevSess(c,r);
+ const w=[];
+ if(prev?.tol==='F')w.push('Tolérance faible à la séance précédente : ne pas augmenter l\'intensité (règle 2).');
+ if(d.int!==''&&r.hi!=null&&+d.int>r.hi)w.push('Intensité au-dessus de la cible ('+r.hi+' %) : vérifier la progression (erreur 1).');
+ const same=lastTypes(c,r);if(d.types.length&&same.length>=2&&same.every(t=>t===d.types.slice().sort().join()))w.push('Même TYPE que les 2 séances précédentes : risque d\'habituation (règle 5).');
+ return `<div class="ss next">${head}<p class="hint">TYPE recommandés : ${E(r.reco)}</p>
+ <div class="bp"><b>Vérification avant la séance *</b><p class="hint" style="margin:2px 0">Une seule réponse « Oui » interdit la séance : orienter vers un médecin.</p>
+ ${PRE.map(([k,l])=>`<div class="ci"><span>${E(l)}</span><div class="yn"><button type="button" data-pre="${k}" data-v="1" class="${d.pre?.[k]===true?'y':''}">Oui</button><button type="button" data-pre="${k}" data-v="0" class="${d.pre?.[k]===false?'n':''}">Non</button></div></div>`).join('')}
+ ${PRE.some(([k])=>d.pre?.[k]===true)?'<p class="warn">Séance interdite aujourd\'hui : ne pas l\'enregistrer, la reporter et orienter vers un médecin.</p>':''}</div>
+ <div class="bp"><b>Opérateur de la séance</b> : ${ME?'<span data-uid="'+E(ME)+'">compte connecté</span>':'<span class="warn">compte non identifié (mode local)</span>'}<p class="hint" style="margin:2px 0 0">Renseigné automatiquement : chacun travaille sur son propre compte.</p></div>
+ <div class="bp"><b>Tension avant la séance *</b><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+ <div><label for="s_sys">Systolique (ex. 12 ou 120)</label><input id="s_sys" type="text" inputmode="decimal" value="${E(d.sys)}"></div>
+ <div><label for="s_dia">Diastolique (ex. 8 ou 80)</label><input id="s_dia" type="text" inputmode="decimal" value="${E(d.dia)}"></div>
+ <div><label for="s_pls">Pouls (/min)</label><input id="s_pls" type="number" inputmode="numeric" min="30" max="200" value="${E(d.pls)}"></div></div>
+ <p id="s_bpm" class="hint"></p></div>
+ <div class="grid"><div><label for="s_date">Date</label><input id="s_date" type="date" value="${E(d.date)}"></div>
+ <div><label for="s_int">Intensité max atteinte (%)</label><input id="s_int" type="number" min="0" max="100" value="${E(d.int)}"></div></div>
+ <label>TYPE utilisés (plusieurs possibles)</label><div class="types">${TYPES.map(t=>`<button type="button" data-ty="${t}" class="${d.types.includes(t)?'on':''}">${t}</button>`).join('')}</div>
+ <label>Tolérance client</label><div class="types tol">${Object.entries(TOL).map(([k,[l]])=>`<button type="button" data-tol="${k}" class="${d.tol===k?'on':''}">${l}</button>`).join('')}</div>
+ ${d.tol?`<p class="hint">${E(TOL[d.tol][1])}</p>`:''}
+ <label class="chk"><input type="checkbox" id="s_pos" ${d.pos?'checked':''}> Positionnement contrôlé (bassin centré, dos droit, sans tension)</label>
+ <label for="s_obs">Observation thérapeute</label>${pk('s_obs')}<textarea id="s_obs">${E(d.obs)}</textarea>
+ <label for="s_res">Évolution ressentie (mots du client)</label>${pk('s_res')}<textarea id="s_res">${E(d.res)}</textarea>
+ <label for="s_eff">Effets secondaires</label>${pk('s_eff')}<input id="s_eff" value="${E(d.eff)}">
+ ${w.map(x=>`<p class="warn">${E(x)}</p>`).join('')}
+ <div class="row" style="margin-top:10px"><button class="p" id="s_ok">Enregistrer la séance</button><button id="s_x">Annuler</button>${r.date||r.ent?`<button class="d" id="s_del">Effacer</button>`:''}</div></div>`;
+}
+function prevSess(c,r){const d=done(c).filter(s=>s.date&&s.date<=(S.sess?.date||'9')&&!(s.n===r.n&&!!s.ent===!!r.ent)).sort((a,b)=>a.date.localeCompare(b.date));return d[d.length-1]}
+function lastTypes(c,r){return done(c).filter(s=>!(s.n===r.n&&!!s.ent===!!r.ent)).sort((a,b)=>a.date.localeCompare(b.date)).slice(-2).map(s=>(s.types||[]).slice().sort().join())}
+function tHist(c){setTimeout(()=>loadHist(c.id),0);return`<div class="card"><h3>Historique des modifications</h3><p class="hint">Chaque enregistrement est noté avec le compte qui l'a fait. Cet historique sert à la traçabilité : le propriétaire et les éditeurs peuvent techniquement le modifier, ce n'est pas un registre infalsifiable.</p><div id="hl">Chargement…</div></div>`}
+async function loadHist(id){const box=$('hl');if(!box)return;let l=[];
+ try{if(mode==='db'){const q=await db.collection('journal').where('cid','==',id).get();l=q.docs.map(d=>d.data())}else l=JSON.parse(localStorage.getItem(JKEY)||'[]').filter(e=>e.cid===id)}catch(x){box.textContent='Historique indisponible : '+(x.message||x);return}
+ l.sort((a,b)=>b.t.localeCompare(a.t));if(!$('hl'))return;
+ if(!l.length){box.innerHTML='<p class="hint">Aucune modification enregistrée depuis l\'activation de l\'historique.</p>';return}
+ let names={};try{const ids=[...new Set(l.map(e=>e.by).filter(Boolean))];if(USER&&ids.length){const ps=await USER.profiles(ids);for(const i of ids)names[i]=ps?.[i]?.name||''}}catch(x){}
+ box.innerHTML=l.map(e=>`<div class="ss"><div class="row" style="justify-content:space-between"><b>${E(e.what)}</b><span class="hint">${E(new Date(e.t).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}))}</span></div>
+ <p class="hint" style="margin:2px 0 6px">Par : ${E(names[e.by]||(e.by?'compte '+String(e.by).slice(0,6):'cet appareil (mode local)'))}</p>
+ ${(e.ch||[]).map(([k,a,b])=>`<div style="font-size:14px;margin:2px 0"><b>${E(k)}</b> : <span style="text-decoration:line-through;color:var(--mut)">${E(a)}</span> → ${E(b)}</div>`).join('')}</div>`).join('')}
+function tEvol(c){const e=c.evol||{};
+ return `<div class="card"><h3>Évolution du client</h3><p class="hint">À chaque palier, notez si possible les propres mots du client.</p>
+ ${fld('e_2','Après 2 séances',e.s2,'ta')}${fld('e_4','Après 4 séances',e.s4,'ta')}${fld('e_6','Après 6 séances',e.s6,'ta')}${fld('e_f','Fin de programme',e.fin,'ta')}
+ <label class="chk"><input type="checkbox" id="e_sig" data-f ${e.sig?'checked':''}> Fiche de fin de programme signée (client et thérapeute)</label></div>
+ <div class="card"><h3>Bilan de fin de programme</h3><p class="hint">À remplir avec le client, pour la comparaison avant/après du rapport.</p><div class="grid">
+ ${c.programme==='A'?`${fld('e_ff','Fréquence des fuites à la fin (début : '+(c.bilan?.ff||'non noté')+')',e.ff)}
+ ${fld('e_vol','Volume des fuites à la fin (début : '+(c.bilan?.vol||'non noté')+')',e.vol)}
+ ${fld('e_prot','Protections par jour à la fin (début : '+(c.bilan?.prot||'non noté')+')',e.prot)}`:''}
+ ${fld('e_app','Appréciation du client, selon ses propres mots',e.app)}</div></div>
+ <div class="card"><h3>Rapport client</h3><p class="hint">PDF à imprimer ou à envoyer au client. Il ne contient ni les observations du thérapeute, ni les niveaux de tolérance, ni les réglages (TYPE).</p>
+ <button class="g" id="pdf">Enregistrer et générer le rapport PDF</button><p id="pdfm" class="hint"></p></div>${saveBar()}`;
+}
+function tMaint(c){const p=PROG[c.programme],m=c.maint||{},nx=nextMaint(c);
+ return `<div class="card"><h3>Recommandations d'hygiène de vie</h3><p class="hint">Cochez les engagements pris en consultation.</p>
+ ${p.hyg.map((h,i)=>`<label class="chk"><input type="checkbox" data-hyg="${i}" ${(c.hyg||[]).includes(h)?'checked':''}> ${E(h)}</label>`).join('')}</div>
+ <div class="card"><h3>Plan d'entretien</h3>
+ <label for="m_sem">Fréquence</label><select id="m_sem" data-f><option value="">Pas de plan pour l'instant</option>${p.mt.map(([w,l])=>`<option value="${w}" ${String(m.sem)===String(w)?'selected':''}>${E(l)}</option>`).join('')}</select>
+ ${fld('m_next','Date de la prochaine séance d\'entretien (laisser vide pour calcul automatique)',m.prochaine,'date')}
+ <p class="hint">${nx?'Prochaine séance d\'entretien : <b>'+fd(nx)+'</b>':'La date se calcule après la dernière séance du programme.'}</p></div>${saveBar()}`;
+}
+const saveBar=()=>`<div class="row"><button class="p" id="fsave">Enregistrer</button><button class="d" id="fdel">Supprimer le dossier</button></div>`;
+/* ===== activité : qui a fait quoi, tous dossiers confondus ===== */
+S.af=S.af||{who:'',per:'7'};
+function vAct(){setTimeout(loadAct,0);
+ return `<h2>Activité</h2><div class="card"><p class="hint" style="margin-top:0">Toutes les opérations enregistrées dans l'application, par personne. L'application ne permet ni de modifier ni d'effacer ces entrées.</p>
+ <div class="grid"><div><label for="a_who">Personne</label><select id="a_who"><option value="">Tout le monde</option></select></div>
+ <div><label for="a_per">Période</label><select id="a_per">${[['1','Aujourd\'hui'],['7','7 derniers jours'],['30','30 derniers jours'],['0','Tout']].map(([v,l])=>`<option value="${v}" ${S.af.per===v?'selected':''}>${l}</option>`).join('')}</select></div></div></div>
+ <div id="a_sum" class="grid"></div><div class="card" id="a_list">Chargement…</div>`}
+let ACT=null;
+async function loadAct(){if(!$('a_list'))return;
+ try{if(mode==='db'){const q=await db.collection('journal').orderBy('t','desc').limit(500).get();ACT=q.docs.map(d=>d.data())}else ACT=JSON.parse(localStorage.getItem(JKEY)||'[]').sort((a,b)=>b.t.localeCompare(a.t))}
+ catch(x){$('a_list').textContent='Activité indisponible : '+(x.message||x);return}
+ const ids=[...new Set(ACT.map(e=>e.by).filter(Boolean))];let ps={};try{ps=await USER.profiles(ids)}catch(x){}
+ const nmU=i=>ps[i]?.name||(i?'compte '+i.slice(0,6):'cet appareil');
+ const sel=$('a_who');if(!sel)return;sel.innerHTML='<option value="">Tout le monde</option>'+ids.map(i=>`<option value="${E(i)}" ${S.af.who===i?'selected':''}>${E(nmU(i))}</option>`).join('');
+ const lim=+S.af.per?Date.now()-(+S.af.per===1?(Date.now()-pd(today()).getTime()):+S.af.per*864e5):0;
+ const l=ACT.filter(e=>(!S.af.who||e.by===S.af.who)&&(!lim||new Date(e.t).getTime()>=lim));
+ const kind=e=>e.cid==='_backup'?'Sauvegarde':e.what.startsWith('Suppression')?'Suppression':e.what.startsWith('Création')?'Création':(e.ch||[]).some(([k,a])=>/^(Séance|Entretien) \d+$/.test(k)&&a==='—')?'Séance saisie':'Modification';
+ const per={};for(const e of l){const k=e.by||'';per[k]=per[k]||{};const t=kind(e);per[k][t]=(per[k][t]||0)+1}
+ $('a_sum').innerHTML=Object.keys(per).length?Object.entries(per).map(([i,c])=>`<div class="card"><b>${E(nmU(i))}</b><p class="hint" style="margin:6px 0 0">${['Séance saisie','Création','Modification','Suppression','Sauvegarde'].filter(t=>c[t]).map(t=>`${t} : <b>${c[t]}</b>`).join(' · ')}</p></div>`).join(''):'';
+ $('a_list').innerHTML=l.length?l.map(e=>{const k=kind(e);return`<div class="ss ${k==='Suppression'?'':''}" ${e.cid!=='_backup'&&clients.some(c=>c.id===e.cid)?`data-open="${E(e.cid)}" style="cursor:pointer"`:''}>
+  <div class="row" style="justify-content:space-between"><b>${E(k)}${e.cid!=='_backup'?' — '+E(disc?(e.nom||'?')[0]+'.':e.nom||'dossier'):''}</b><span class="tag ${k==='Suppression'?'r':k==='Séance saisie'?'':'o'}">${E(nmU(e.by))}</span></div>
+  <p class="hint" style="margin:2px 0">${E(new Date(e.t).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}))}${(e.ch||[]).length?' · '+e.ch.length+' changement(s)':''}</p>
+  ${(e.ch||[]).slice(0,4).map(([a,b,c])=>`<div style="font-size:14px"><b>${E(a)}</b> : <span style="text-decoration:line-through;color:var(--mut)">${E(b)}</span> → ${E(c)}</div>`).join('')}${(e.ch||[]).length>4?'<p class="hint" style="margin:2px 0">… détail complet dans l\'historique du dossier</p>':''}</div>`}).join(''):'<p class="hint">Aucune opération sur cette période.</p>'}
+function vRef(){
+ return `<h2>Repères du manuel</h2>
+ <div class="card"><h3>Règles d'or</h3><ol><li>Toujours commencer progressivement.</li><li>Le confort du client est prioritaire.</li><li>Observer constamment le client (respiration, crispation, posture).</li><li>Adapter les TYPE au client.</li><li>Alterner les TYPE pour éviter l'habituation.</li></ol></div>
+ <div class="card"><h3>TYPE recommandés</h3><p><b>Protocole 1</b> — début : Singleness, Basicmode, FM-None · milieu : FM-Change, FM-Sine · stagnation : FM-Random léger.</p><p><b>Protocole 2</b> — début : FM-Sine, AM-Elevat · renforcement : AM-Elevat, AM-Stairs · avancé : FM-Random · entretien : AM-Sine.</p></div>
+ <div class="card"><h3>Échelle de tolérance</h3>${Object.values(TOL).map(([l,d])=>`<p><b>${l}</b> — ${d}</p>`).join('')}</div>
+ <div class="card"><h3>Ne jamais dire</h3><p>« Ça marche immédiatement » · « Plus c'est fort, mieux c'est » · « 100 % est obligatoire ».</p></div>`;
+}
+function vSave(){
+ return `<h2>Sauvegarde</h2><div class="card"><p>${mode==='db'?'Les dossiers sont dans la base Firebase du CMET : seuls les comptes autorisés dans les règles (Freddy et la DG) peuvent les lire.':'Mode local : les dossiers ne sont que sur cet appareil.'}</p>
+ <p class="hint">Faites une copie de sauvegarde au moins une fois par semaine et avant chaque départ offshore. Le fichier contient des données de santé : gardez-le sur un appareil verrouillé, ne l'envoyez pas par WhatsApp.</p>
+ <p><b>Dernière sauvegarde : ${LASTBK?E(new Date(LASTBK).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})):'aucune'}</b></p><div class="row"><button class="p" id="exp">Télécharger la sauvegarde (${clients.length} dossiers)</button><button id="cpy">Copier la sauvegarde</button></div>
+ <label for="imp">Restaurer depuis un fichier de sauvegarde (.json)</label><input id="imp" type="file" accept=".json,application/json"></div>`;
+}
+
+/* ===== interactions ===== */
+function open(id){const c=clients.find(x=>x.id===id);if(!c)return;S.view='file';S.id=id;S.tab=S.tab||'bilan';S.draft=JSON.parse(JSON.stringify(c));S.editN=null;render();scrollTo(0,0)}
+function ask(t){return new Promise(r=>{$('dlgT').textContent=t;$('dlg').style.display='grid';$('dlgY').onclick=()=>{$('dlg').style.display='none';r(true)};$('dlgN').onclick=()=>{$('dlg').style.display='none';r(false)}})}
+function collect(){const c=S.draft;const g=i=>$(i)?$(i).value:undefined,set=(o,k,i)=>{const v=g(i);if(v!==undefined)o[k]=v};
+ if(S.tab==='bilan'){set(c,'nom','f_nom');set(c,'age','f_age');set(c,'tel','f_tel');set(c,'prof','f_prof');set(c,'adr','f_adr');set(c,'ref','f_ref');set(c,'sexe','f_sexe');set(c,'debut','f_deb');set(c,'just','f_just');set(c,'autreObj','f_autre');
+  c.programme=g('f_prog');c.format=+g('f_fmt');c.freq=+g('f_freq');
+  const p=PROG[c.programme];c.obj=[...document.querySelectorAll('[data-obj]')].filter(x=>x.checked).map(x=>p.obj[+x.dataset.obj]).filter(Boolean);
+  c.bilan=c.bilan||{};[['pb','b_pb'],['anc','b_anc'],['int','b_int'],['type','b_type'],['ff','b_ff'],['vol','b_vol'],['prot','b_prot'],['acc','b_acc'],['ant','b_ant'],['chir','b_chir'],['dl','b_dl'],['neuro','b_neuro'],['trt','b_trt'],['med','b_med']].forEach(([k,i])=>set(c.bilan,k,i))}
+ if(S.tab==='ci'){c.consent={signe:$('k_sig').checked,date:g('k_date'),th:g('k_th'),ou:g('k_ou')}}
+ if(S.tab==='evol'){c.evol={s2:g('e_2'),s4:g('e_4'),s6:g('e_6'),fin:g('e_f'),sig:$('e_sig').checked,ff:g('e_ff'),vol:g('e_vol'),prot:g('e_prot'),app:g('e_app')}}
+ if(S.tab==='maint'){const p=PROG[c.programme];c.hyg=[...document.querySelectorAll('[data-hyg]')].filter(x=>x.checked).map(x=>p.hyg[+x.dataset.hyg]);c.maint={sem:g('m_sem'),prochaine:g('m_next')}}
+}
+function readSess(){const d=S.sess;if(!d||!$('s_date'))return;d.date=$('s_date').value;d.int=$('s_int').value;d.pos=$('s_pos').checked;d.obs=$('s_obs').value;d.res=$('s_res').value;d.eff=$('s_eff').value;d.sys=$('s_sys').value;d.dia=$('s_dia').value;d.pls=$('s_pls').value}
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('button,[data-open],[data-go]');if(!t)return;
+ if(t.dataset.v&&t.closest('#nav')){S.view=t.dataset.v;S.draft=null;S.editN=null;render();return}
+ if(t.dataset.go){S.view=t.dataset.go;render();return}
+ if(t.dataset.open){S.tab='bilan';open(t.dataset.open);return}
+ if(t.id==='disc'){disc=!disc;try{localStorage.setItem('cmetsi-disc',disc?'1':'0')}catch(x){}t.textContent='Mode discret : '+(disc?'oui':'non');render();return}
+ if(t.id==='back'){S.view='list';S.draft=null;S.editN=null;render();return}
+ if(t.dataset.tab){if(S.editN===null)collect();S.tab=t.dataset.tab;S.editN=null;render();return}
+ if(t.dataset.ci){S.draft.ci=S.draft.ci||{};S.draft.ci[t.dataset.ci]=t.dataset.v==='1';collect();render();return}
+ if(t.id==='fsave'){collect();await save(JSON.parse(JSON.stringify(S.draft)));render();return}
+ if(t.id==='fdel'){if(await ask('Supprimer définitivement le dossier de '+(S.draft.nom||'ce client')+' ? Cette action ne peut pas être annulée.')){await remove(S.draft.id);S.view='list';S.draft=null;render()}return}
+ if(t.dataset.edit){collect();const k=t.dataset.edit,ent=k[0]==='e',n=+k.slice(1);const s=(S.draft.seances||[]).find(x=>x.n===n&&!!x.ent===ent)||{};
+  S.sess={pre:{...(s.pre||{})},op:s.op||'',opId:s.opId||'',sys:s.sys||'',dia:s.dia||'',pls:s.pls||'',date:s.date||today(),int:s.int??'',types:[...(s.types||[])],tol:s.tol||'',pos:!!s.pos,obs:s.obs||'',res:s.res||'',eff:s.eff||''};S.editN=k;render();return}
+ if(t.dataset.ty){readSess();const a=S.sess.types,i=a.indexOf(t.dataset.ty);i<0?a.push(t.dataset.ty):a.splice(i,1);render();return}
+ if(t.dataset.pre){readSess();S.sess.pre[t.dataset.pre]=t.dataset.v==='1';render();return}
+ if(t.dataset.tol){readSess();S.sess.tol=t.dataset.tol;render();return}
+ if(t.id==='s_x'){S.editN=null;render();return}
+ if(t.id==='s_ok'){readSess();const d=S.sess,bad=m=>{setBar(m,1);return true};
+  if(PRE.some(([k])=>d.pre[k]===true)&&bad('Séance interdite : une réponse « Oui » à la vérification avant séance. Orienter vers un médecin.'))return;
+  if(PRE.some(([k])=>d.pre[k]!==false)&&bad('Répondez aux 3 questions de vérification avant séance.'))return;
+  if(!d.date&&bad('Indiquez la date de la séance.'))return;
+  if((!d.sys||!d.dia)&&bad('Saisissez la tension (systolique et diastolique) avant d\'enregistrer la séance.'))return;
+  d.opId=ME||d.opId||''}
+ if(t.id==='s_ok'||t.id==='s_del'){if(t.id==='s_del')readSess();const k=S.editN,ent=k[0]==='e',n=+k.slice(1),c=S.draft;c.seances=(c.seances||[]).filter(x=>!(x.n===n&&!!x.ent===ent));
+  if(t.id==='s_ok'){const pl=plan(c)[n-1];c.seances.push({n,ent:ent||undefined,proto:ent?'P2':pl?.[0],...S.sess})}
+  else if(!await ask('Effacer cette séance ?'))return;
+  S.editN=null;await save(JSON.parse(JSON.stringify(c)));render();return}
+ if(t.id==='addEnt'){collect();const c=S.draft;c.seances=c.seances||[];const n=c.seances.filter(s=>s.ent).length+1;S.sess={pre:{},op:'',opId:'',sys:'',dia:'',pls:'',date:today(),int:'',types:['AM-Sine'],tol:'',pos:false,obs:'',res:'',eff:''};c.seances.push({n,ent:true,proto:'P2'});S.editN='e'+n;render();return}
+ if(t.id==='pdf'){collect();const c=JSON.parse(JSON.stringify(S.draft));await save(c);const m=$('pdfm');m.textContent='Préparation du rapport…';
+  try{await rapport(c);m.textContent='Rapport prêt.'}catch(x){m.textContent='Échec : '+(x?.message||x?.code||x)}return}
+ if(t.id==='exp'){const data=JSON.stringify({app:'CMET Soins Intimes',date:new Date().toISOString(),clients},null,1);
+  try{saveFile('CMET_Soins_Intimes_sauvegarde_'+today()+'.json',new Blob([data],{type:'application/json'}));await journal('_backup','','Sauvegarde téléchargée ('+clients.length+' dossiers)');LASTBK=new Date().toISOString();setBar('Sauvegarde téléchargée.')}catch(x){setBar('Téléchargement impossible ici : utilisez « Copier la sauvegarde ».',1)}return}
+ if(t.id==='cpy'){try{await navigator.clipboard.writeText(JSON.stringify({app:'CMET Soins Intimes',clients}));await journal('_backup','','Sauvegarde copiée ('+clients.length+' dossiers)');LASTBK=new Date().toISOString();setBar('Sauvegarde copiée dans le presse-papiers.')}catch(x){setBar('Copie refusée par le navigateur.',1)}return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;render();const q=$('q');q.focus();q.setSelectionRange(p,p)}});
+async function fillNames(){const els=[...document.querySelectorAll('[data-uid]')];if(!els.length)return;
+ if(!USER){els.forEach(e=>e.textContent='compte '+e.dataset.uid.slice(0,6));return}
+ try{const ids=[...new Set(els.map(e=>e.dataset.uid))],ps=await USER.profiles(ids);els.forEach(e=>{const n=ps?.[e.dataset.uid]?.name;e.textContent=n||(e.dataset.uid===ME?'vous':'compte '+e.dataset.uid.slice(0,6))})}catch(x){}}
+function bpLive(){const m=$('s_bpm');if(!m)return;const b=bpCls($('s_sys').value,$('s_dia').value);m.className='hint'+(b?' '+b[0]:'');m.innerHTML=b?'<span style="font-size:18px">Appréciation : '+E(b[2])+'</span><br>'+E(bpTxt($('s_sys').value,$('s_dia').value))+' — '+E(b[1].split(' : ').slice(1).join(' : ')||b[1]):'Saisissez la tension en cmHg (12/8) ou en mmHg (120/80).'}
+document.addEventListener('input',e=>{if(e.target.id==='s_sys'||e.target.id==='s_dia')bpLive()});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='a_who'||e.target.id==='a_per'){S.af.who=$('a_who').value;S.af.per=$('a_per').value;loadAct();return}
+ if(e.target.classList.contains('pk')){const f=$(e.target.dataset.pk),v=e.target.value;e.target.value='';if(!f||!v)return;
+  if(f.tagName==='TEXTAREA'){const t=f.value.trim();f.value=t?(t.includes(v)?t:t.replace(/[.;]?$/,'')+' ; '+v):v}else f.value=v;
+  f.dispatchEvent(new Event('input',{bubbles:true}));f.focus();return}
+ if(e.target.id==='f_prog'||e.target.id==='f_sexe'){collect();render()}
+ if(e.target.id==='imp'){const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const l=j.clients||[];
+  if(!Array.isArray(l)||!l.length)throw 0;
+  if(!await ask('Restaurer '+l.length+' dossiers ? Les dossiers de même identifiant seront remplacés.'))return;
+  for(const c of l)if(c&&c.id&&PROG[c.programme])await save(c,'Restauré depuis une sauvegarde');setBar(l.length+' dossiers restaurés.');render()}catch(x){setBar('Fichier de sauvegarde illisible.',1)}}
+});
+document.addEventListener('submit',async e=>{if(e.target.id!=='fnew')return;e.preventDefault();const g=i=>$(i).value;
+ const prog=g('n_prog');const c={id:uid(),cree:new Date().toISOString(),nom:g('n_nom').trim(),sexe:g('n_sexe'),age:g('n_age'),tel:g('n_tel'),prof:g('n_prof'),adr:g('n_adr'),ref:g('n_ref'),programme:prog,format:+g('n_fmt')||PROG[prog].def,freq:+g('n_freq'),debut:g('n_deb'),ci:{},seances:[],obj:[],bilan:{}};
+ await save(c);S.tab='bilan';open(c.id)});
+
+
+function saveFile(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+/* ===== rapport client PDF ===== */
+const LEGAL=['CMET International SARL - RCCM CI-DAB-01-2024-M-01813 - NCC 2129452S - Agrément n°000236/MSHPCMU/CAB du 02 juin 2026','Jacqueville, Quartier Mambé, Côte d\'Ivoire - Tél./WhatsApp (+225) 01 70 78 57 59 / 07 88 74 67 26 - cmetinternational@gmail.com','https://cmetinternational-ci.com'];
+function loadJsPDF(){return window.jspdf?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=()=>ko(new Error('bibliothèque PDF non chargée (connexion ?)'));document.head.appendChild(sc)})}
+async function logoData(){try{const b=await(await fetch('logo.png')).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}catch(x){return null}}
+async function rapport(c){
+ await loadJsPDF();const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const lg=await logoData();
+ const W=210,M=16,TE=[0,102,104],GO=[184,134,11],GR=[90,110,109];let y=0;
+ const T=s=>String(s??'').replace(/[→–—]/g,'-').replace(/[’]/g,"'").replace(/[«»]/g,'"');
+ function header(){doc.setFillColor(...TE);doc.rect(0,0,W,30,'F');if(lg)doc.addImage(lg,'PNG',M,4,22,22);
+  doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('CMET INTERNATIONAL',M+27,13);
+  doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text('Rapport de fin de programme - CMET Soins Intimes',M+27,20);
+  doc.setFontSize(9);doc.text('Édité le '+new Date().toLocaleDateString('fr-FR'),W-M,26,{align:'right'});y=40}
+ function footer(){const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(...GO);doc.line(M,280,W-M,280);doc.setFontSize(7);doc.setTextColor(...GR);
+  LEGAL.forEach((l,k)=>doc.text(T(l),W/2,284+k*3.5,{align:'center'}));doc.text('Document confidentiel remis au client - page '+i+'/'+n,W-M,295,{align:'right'})}}
+ function need(h){if(y+h>274){doc.addPage();header()}}
+ function h2(t){need(14);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...TE);doc.text(T(t),M,y);doc.setDrawColor(...TE);doc.line(M,y+1.5,W-M,y+1.5);y+=8}
+ function para(t,o={}){doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10);doc.setTextColor(...(o.c||[20,34,34]));
+  for(const l of doc.splitTextToSize(T(t),W-2*M-(o.i||0))){need(5);doc.text(l,M+(o.i||0),y);y+=5}}
+ function kv(rows){doc.setFontSize(10);for(const [k,v] of rows){if(!v&&v!==0)continue;const ls=doc.splitTextToSize(T(v),W-2*M-55);need(ls.length*5);
+  doc.setFont('helvetica','bold');doc.setTextColor(...GR);doc.text(T(k),M,y);doc.setFont('helvetica','normal');doc.setTextColor(20,34,34);ls.forEach((l,i)=>doc.text(l,M+55,y+i*5));y+=ls.length*5+1}}
+ header();
+ const P=PROG[c.programme],pl=plan(c),d=done(c).sort((a,b)=>a.date.localeCompare(b.date)),prog=d.filter(s=>!s.ent),ent=d.filter(s=>s.ent),b=c.bilan||{},e=c.evol||{};
+ h2('Client et programme');
+ kv([['Nom et prénoms',c.nom],['Âge',c.age?c.age+' ans':''],['Téléphone',c.tel],['Programme suivi',P.n.replace('—','-')],
+  ['Période',d.length?'du '+fd(prog[0]?.date||d[0].date)+' au '+fd(prog[prog.length-1]?.date||d[d.length-1].date):'aucune séance'],
+  ['Séances réalisées',Math.min(prog.length,pl.length)+' sur '+pl.length+' prévues'+(ent.length?' + '+ent.length+' d\'entretien':'')],
+  ['Objectifs',[...(c.obj||[]),c.autreObj].filter(Boolean).join(' ; ')]]);
+ y+=2;h2('Situation au départ');
+ kv([['Motif principal',b.pb],['Depuis',b.anc],['Fréquence',b.int],...(c.programme==='A'?[['Type de fuites',b.type]]:[])]);
+ const cmp=c.programme==='A'?[['Fréquence des fuites',b.ff,e.ff],['Volume des fuites',b.vol,e.vol],['Protections par jour',b.prot,e.prot]].filter(r=>r[1]||r[2]):[];
+ if(cmp.length||e.app){y+=2;h2('Avant / après');
+  if(cmp.length){need(8+cmp.length*7);const x1=M+62,x2=M+122;doc.setFillColor(230,241,240);doc.rect(M,y-4.5,W-2*M,7,'F');doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...TE);
+   doc.text('Indicateur',M+2,y);doc.text('Au début',x1,y);doc.text('À la fin',x2,y);y+=7;doc.setTextColor(20,34,34);
+   for(const [k,a,z] of cmp){doc.setFont('helvetica','bold');doc.text(T(k),M+2,y);doc.setFont('helvetica','normal');doc.text(T(a||'-'),x1,y);doc.text(T(z||'-'),x2,y);doc.setDrawColor(216,226,225);doc.line(M,y+2.5,W-M,y+2.5);y+=7}y+=2}
+  if(e.app)kv([['Appréciation du client',e.app]])}
+ const pts=prog.filter(s=>s.int!==''&&s.int!=null);
+ if(pts.length){y+=2;h2('Progression des séances');para('Intensité maximale atteinte à chaque séance (%), augmentée progressivement selon votre confort.',{s:9,c:GR});
+  const H=42,cw=(W-2*M-10)/pl.length;need(H+12);const y0=y+H;doc.setDrawColor(200);doc.line(M+8,y0,W-M,y0);doc.setFontSize(7);doc.setTextColor(...GR);[0,50,100].forEach(v=>doc.text(v+'',M+6,y0-v/100*H+1,{align:'right'}));
+  for(const s of pts){const i=s.n-1,h=Math.min(+s.int,100)/100*H,x=M+10+i*cw;doc.setFillColor(...TE);doc.rect(x+cw*.2,y0-h,cw*.6,h,'F');doc.setTextColor(20,34,34);doc.text(s.int+'',x+cw/2,y0-h-1.5,{align:'center'})}
+  doc.setTextColor(...GR);pl.forEach((_,i)=>doc.text('S'+(i+1),M+10+i*cw+cw/2,y0+4,{align:'center'}));y=y0+10}
+ const res=[['Après 2 séances',e.s2],['Après 4 séances',e.s4],['Après 6 séances',e.s6],['Fin de programme',e.fin]].filter(r=>r[1]);
+ if(res.length){y+=2;h2('Votre ressenti');for(const [k,v] of res){para(k,{b:1});para('"'+v+'"',{i:4});y+=1}}
+ if((c.hyg||[]).length){y+=2;h2('Recommandations d\'hygiène de vie');c.hyg.forEach(h=>para('-  '+h,{i:2}))}
+ const mt=P.mt.find(([w])=>String(w)===String(c.maint?.sem)),nx=nextMaint(c);
+ y+=2;h2('Entretien des résultats');
+ para(mt?'Rythme recommandé : '+mt[1].replace(/\s*\(.*\)/,'')+'.':'Pas de plan d\'entretien défini pour l\'instant.');
+ if(nx)para('Prochaine séance d\'entretien : '+fd(nx)+'.',{b:1});
+ para('Les muscles du plancher pelvien perdent progressivement leurs acquis sans entretien régulier.',{s:9,c:GR});
+ y+=3;para('Ce rapport décrit les séances réalisées et le ressenti que vous avez exprimé. Il ne constitue pas un diagnostic médical. En cas de symptôme nouveau ou persistant, consultez un médecin.',{s:8.5,c:GR});
+ need(34);y+=6;doc.setFontSize(10);doc.setTextColor(20,34,34);doc.setFont('helvetica','bold');doc.text('Signature du client',M,y);doc.text('Signature du thérapeute CMET',W/2+4,y);
+ doc.setDrawColor(180);doc.rect(M,y+2,W/2-M-6,22);doc.rect(W/2+4,y+2,W/2-M-4,22);y+=26;
+ footer();
+ const name='Rapport_CMET_Soins_Intimes_'+(c.nom||'client').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_')+'_'+today()+'.pdf';
+ saveFile(name,doc.output('blob'));
+}
+/* affichage (par appareil) */
+const AF={th:'auto',fs:'1'};try{Object.assign(AF,JSON.parse(localStorage.getItem('cmetsi-aff')||'{}'))}catch(x){}
+function applyAff(){const r=document.documentElement;if(AF.th==='auto')r.removeAttribute('data-theme');else r.dataset.theme=AF.th;
+ for(const el of [document.querySelector('header'),$('bar'),$('app')])el.style.zoom=AF.fs;
+ document.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===AF.th));document.querySelectorAll('[data-fs]').forEach(b=>b.classList.toggle('on',b.dataset.fs===AF.fs));
+ try{localStorage.setItem('cmetsi-aff',JSON.stringify(AF))}catch(x){}}
+applyAff();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='aff'){$('affp').style.display='flex'}else if(b.id==='affx'||e.target.id==='affp'){$('affp').style.display='none'}
+ else if(b.dataset.th){AF.th=b.dataset.th;applyAff()}else if(b.dataset.fs){AF.fs=b.dataset.fs;applyAff()}});
+$('affp').addEventListener('click',e=>{if(e.target.id==='affp')$('affp').style.display='none'});
+/* conserver la saisie en cours si la page est republiée */
+function snapHot(){window.claude?.hot?.snapshot?.(()=>{if(S.view==='file'&&S.editN===null&&$('fsave'))try{collect()}catch(x){}return{view:S.view,id:S.id,tab:S.tab,draft:S.draft,editN:S.editN,sess:S.sess,q:S.q}})}
+const boot=d=>{if(d&&d.view){Object.assign(S,d)}render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+$('disc').textContent='Mode discret : '+(disc?'oui':'non');
+}
+</script>
+</body>
+</html>
