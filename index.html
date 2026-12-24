@@ -336,7 +336,8 @@ function vDash(){
  const t=today(),act=clients.filter(c=>statut(c)[0].startsWith('En cours')||statut(c)[0]==='À démarrer');
  const wk=clients.reduce((n,c)=>n+done(c).filter(s=>{const k=diff(t,s.date);return k>=0&&k<7}).length,0);
  const ent=clients.filter(c=>statut(c)[0]==='Entretien').length;
- const al=alerts();
+ const al=alerts(),gen=al.filter(a=>!a[1]),gm=new Map();for(const a of al)if(a[1]){if(!gm.has(a[1].id))gm.set(a[1].id,[a[1],[]]);gm.get(a[1].id)[1].push(a)}
+ const grp=[...gm.values()].sort((x,y)=>(y[1].some(a=>a[0]==='r')-x[1].some(a=>a[0]==='r'))||y[1].length-x[1].length);
  const rdvJ=clients.filter(c=>c.rdv?.date===t),rdvD=clients.filter(c=>c.rdv?.date===addDays(t,1));
  const ligne=c=>`<div class="al ${c.rdv.date===t?'':'g'}" style="cursor:default"><div class="row" style="justify-content:space-between"><span data-open="${E(c.id)}" style="cursor:pointer"><b>${E(nm(c))}</b> — ${E(c.rdv.type||'Séance')}${E(dim(c.rdv.date))}${c.rdv.reports?.length?' (reportée '+c.rdv.reports.length+' fois)':''}</span>
   <span class="row">${waLink(c)?`<a class="btn wa" href="${E(waLink(c))}" target="_blank" rel="noopener" data-wa="${E(c.id)}">${c.rdv.rappel===t?'✓ Rappel envoyé':'Rappel WhatsApp'}</a>`:'<span class="hint">pas de téléphone</span>'}<button data-rep="${E(c.id)}">Reporter</button></span></div></div>`;
@@ -346,8 +347,10 @@ function vDash(){
  <div class="grid"><div class="card kpi"><b>${act.length}</b><span>clients en programme</span></div>
  <div class="card kpi"><b>${wk}</b><span>séances ces 7 derniers jours</span></div>
  <div class="card kpi"><b>${ent}</b><span>clients en entretien</span></div>
- <div class="card kpi"><b style="color:${al.length?'var(--gold)':'var(--teal2)'}">${al.length}</b><span>points d'attention</span></div></div>
- <div class="card"><h3>Points d'attention</h3>${al.length?al.map(([k,c,m])=>c?`<div class="al ${k}" data-open="${E(c.id)}"><b>${E(nm(c))}</b> — ${E(m)}</div>`:`<div class="al ${k}" data-go="save"><b>Sauvegarde</b> — ${E(m)}</div>`).join(''):'<p class="hint">Rien à signaler.</p>'}</div>
+ <div class="card kpi"><b style="color:${grp.length?'var(--gold)':'var(--teal2)'}">${grp.length}</b><span>clients avec alertes</span></div></div>
+ <div class="card"><h3>Clients avec alertes (${grp.length})</h3>${grp.length?grp.map(([c,l])=>{const k=l.some(x=>x[0]==='r')?'r':'o';return`<div class="al ${k}" data-open="${E(c.id)}"><div class="row" style="justify-content:space-between"><b>${E(nm(c))}</b><span class="tag ${k}">${l.length} alerte${l.length>1?'s':''}</span></div>
+  <ul style="margin:6px 0 0;padding-left:18px">${l.map(([kk,,m])=>`<li style="font-size:14px${kk==='r'?';color:var(--red)':''}">${E(m)}</li>`).join('')}</ul></div>`}).join(''):'<p class="hint">Aucun client en alerte.</p>'}
+ ${gen.map(([k,,m])=>`<div class="al ${k}" data-go="save"><b>Sauvegarde</b> — ${E(m)}</div>`).join('')}</div>
  <div class="card"><h3>Programmes en cours</h3>${act.length?act.map(rowC).join(''):'<p class="hint">Aucun programme en cours. Créez un dossier dans « Nouveau dossier ».</p>'}</div>`;
 }
 function rowC(c){const [st,k]=statut(c),p=plan(c).length,n=Math.min(done(c).filter(s=>!s.ent).length,p);

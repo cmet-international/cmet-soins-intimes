@@ -1,5 +1,5 @@
 // Permet d'ouvrir l'application sans réseau. Changer VERSION à chaque mise à jour des fichiers.
-const VERSION = 'cmet-si-v4';
+const VERSION = 'cmet-si-v5';
 const FICHIERS = ['./', 'index.html', 'config.js', 'logo.png', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
