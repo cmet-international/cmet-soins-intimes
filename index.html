@@ -74,7 +74,8 @@ main{max-width:1100px;margin:auto;padding:8px 16px 60px}
 #dlg{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:16px;z-index:9}
 #dlg .card{max-width:460px;width:100%}
 .mask{filter:blur(5px)}
-.bp{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}#s_bpm.r{color:var(--red);font-weight:700}#s_bpm.o{color:var(--gold);font-weight:700}#s_bpm.g{color:light-dark(#145c2e,#d8f3e1);background:light-dark(#d6efdf,#145c2e);border-left:5px solid #0f4d26;border-radius:8px;padding:8px 10px;font-weight:700}.bpg{color:light-dark(#145c2e,#7fd39c)}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700}a.wa{background:#1f8f4e;color:#fff}.al.g{border-color:var(--teal)}.rdvc{border-left:5px solid var(--gold)}
+.bp{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}#s_bpm.r{color:var(--red);font-weight:700}#s_bpm.o{color:var(--gold);font-weight:700}#s_bpm2.r{color:var(--red);font-weight:700}#s_bpm2.o{color:var(--gold);font-weight:700}#s_bpm2.g{color:light-dark(#145c2e,#d8f3e1);background:light-dark(#d6efdf,#145c2e);border-left:5px solid #0f4d26;border-radius:8px;padding:8px 10px;font-weight:700}#s_bpm.g{color:light-dark(#145c2e,#d8f3e1);background:light-dark(#d6efdf,#145c2e);border-left:5px solid #0f4d26;border-radius:8px;padding:8px 10px;font-weight:700}.bpg{color:light-dark(#145c2e,#7fd39c)}
 #affp{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:9}
 #affp .card{max-width:640px;width:100%;margin:0;border-radius:18px 18px 0 0}
 .opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.opt button{min-height:56px;border:2px solid var(--teal2);color:var(--teal2)}.opt button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -202,13 +203,13 @@ USER={profiles:async ids=>{const out={};for(const i of ids){if(!(i in NOMS)){try
 const LAB={nom:'Nom',age:'Âge',sexe:'Sexe',tel:'Téléphone',prof:'Profession',adr:'Adresse',ref:'Référé par',programme:'Programme',format:'Format',freq:'Fréquence',debut:'Date de début',just:'Justification du protocole',obj:'Objectifs',autreObj:'Autre objectif',
  'bilan.pb':'Problème principal','bilan.anc':'Ancienneté','bilan.int':'Intensité/fréquence','bilan.type':'Type d\'incontinence','bilan.ff':'Fréquence des fuites','bilan.vol':'Volume des fuites','bilan.prot':'Protections/jour','bilan.acc':'Antécédents obstétricaux','bilan.ant':'Antécédents médicaux','bilan.chir':'Chirurgie pelvienne','bilan.dl':'Douleurs pelviennes','bilan.neuro':'Antécédents neurologiques','bilan.trt':'Traitement en cours','bilan.med':'Consultation médicale',
  'consent.signe':'Consentement signé','consent.date':'Date du consentement','consent.th':'Thérapeute (consentement)','consent.ou':'Rangement du consentement','maint.sem':'Fréquence d\'entretien','maint.prochaine':'Prochain entretien',hyg:'Hygiène de vie',
- 'evol.s2':'Évolution après 2 séances','evol.s4':'Évolution après 4 séances','evol.s6':'Évolution après 6 séances','evol.fin':'Évolution fin','evol.sig':'Fiche de fin signée','evol.ff':'Fuites à la fin','evol.vol':'Volume à la fin','evol.prot':'Protections à la fin','evol.app':'Appréciation du client'};
-const SLAB={date:'date',int:'intensité',types:'TYPE',tol:'tolérance',pos:'positionnement',obs:'observation',res:'ressenti',eff:'effets',sys:'systolique',dia:'diastolique',pls:'pouls',op:'opérateur',opId:'opérateur (compte)',pre:'vérification avant séance'};
+ 'evol.s2':'Évolution après 2 séances','evol.s4':'Évolution après 4 séances','evol.s6':'Évolution après 6 séances','evol.fin':'Évolution fin','evol.sig':'Fiche de fin signée','evol.ff':'Fuites à la fin','evol.vol':'Volume à la fin','evol.prot':'Protections à la fin','evol.app':'Appréciation du client','rdv.date':'Prochaine séance','rdv.rappel':'Rappel WhatsApp envoyé',ecart:'Écart entre séances (jours)'};
+const SLAB={sys2:'systolique après',dia2:'diastolique après',pls2:'pouls après',date:'date',int:'intensité',types:'TYPE',tol:'tolérance',pos:'positionnement',obs:'observation',res:'ressenti',eff:'effets',sys:'systolique',dia:'diastolique',pls:'pouls',op:'opérateur',opId:'opérateur (compte)',pre:'vérification avant séance'};
 const vs=v=>{if(v==null||v==='')return'(vide)';if(v===true)return'oui';if(v===false)return'non';if(Array.isArray(v))return v.join(', ')||'(vide)';if(typeof v==='object')return Object.entries(v).map(([k,x])=>k+':'+vs(x)).join(' ');return String(v).slice(0,80)};
 function diffC(a,b){const ch=[];a=a||{};
  const top=Object.keys(LAB).filter(k=>!k.includes('.'));
  for(const k of top)if(vs(a[k])!==vs(b[k]))ch.push([LAB[k],vs(a[k]),vs(b[k])]);
- for(const g of ['bilan','consent','evol','maint'])for(const k of Object.keys(LAB).filter(x=>x.startsWith(g+'.'))){const f=k.split('.')[1];if(vs(a[g]?.[f])!==vs(b[g]?.[f]))ch.push([LAB[k],vs(a[g]?.[f]),vs(b[g]?.[f])])}
+ for(const g of ['bilan','consent','evol','maint','rdv'])for(const k of Object.keys(LAB).filter(x=>x.startsWith(g+'.'))){const f=k.split('.')[1];if(vs(a[g]?.[f])!==vs(b[g]?.[f]))ch.push([LAB[k],vs(a[g]?.[f]),vs(b[g]?.[f])])}
  for(const [k,l] of CI)if(vs(a.ci?.[k])!==vs(b.ci?.[k]))ch.push(['Contre-indication : '+l,vs(a.ci?.[k]),vs(b.ci?.[k])]);
  const key=x=>(x.ent?'Entretien ':'Séance ')+x.n,ma=new Map((a.seances||[]).filter(x=>x.date).map(x=>[key(x),x])),mb=new Map((b.seances||[]).filter(x=>x.date).map(x=>[key(x),x]));
  for(const [k,x] of mb){const o=ma.get(k);if(!o){ch.push([k,'—','saisie ('+fd(x.date)+', '+vs(x.int)+' %, TA '+vs(x.sys)+'/'+vs(x.dia)+', opérateur '+(x.opId?'compte':vs(x.op))+')']);continue}
@@ -268,6 +269,22 @@ function showLogin(on){$('login').style.display=on?'block':'none';for(const el o
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
+/* ===== rendez-vous : prochaine séance, report, rappel WhatsApp ===== */
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const fdj=s=>{const d=pd(s);return d?JOURS[d.getDay()]+' '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'—'};
+const dim=d=>pd(d)?.getDay()===0?' (à partir de 14 h)':'';
+const ecart=c=>Math.max(1,+c.ecart||2);
+function waNum(t){let d=String(t||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10)d='225'+d;return d.length>=11?d:''}
+function waLink(c){const n=waNum(c.tel);if(!n||!c.rdv?.date)return'';const k=diff(c.rdv.date,today());
+ const quand=(k===0?"aujourd'hui, "+fdj(c.rdv.date):k===1?'demain, '+fdj(c.rdv.date):'le '+fdj(c.rdv.date))+dim(c.rdv.date);
+ const civ=c.sexe==='Homme'?'Monsieur':c.sexe==='Femme'?'Madame':'Madame, Monsieur';
+ const msg='Bonjour '+civ+(c.nom?' '+c.nom:'')+', le CMET International vous rappelle votre rendez-vous '+quand+'. En cas d\'empêchement, merci de nous prévenir au (+225) 01 70 78 57 59 pour fixer une autre date. À bientôt.';
+ return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg)}
+function rdvAfter(c,dateSeance,ent){ // prochaine date après une séance enregistrée
+ const nb=done(c).filter(s=>!s.ent).length,tot=plan(c).length;
+ if(!ent&&nb<tot)return{date:addDays(dateSeance,ecart(c)),n:nb+1,type:'Séance '+(nb+1),reports:[]};
+ const w=+c.maint?.sem;if(w)return{date:c.maint?.prochaine&&c.maint.prochaine>dateSeance?c.maint.prochaine:addDays(dateSeance,w*7),type:'Entretien',reports:[]};
+ return null}
 /* ===== calculs ===== */
 function plan(c){const p=PROG[c.programme];return p.s.slice(0,c.format||p.def)}
 function ciState(c){const v=c.ci||{};if(CI.some(([k])=>v[k]===true))return'bloque';if(CI.some(([k])=>v[k]!==false))return'incomplet';return'ok'}
@@ -292,6 +309,7 @@ async function loadBk(){try{let l=[];if(mode==='db'){const q=await db.collection
  LASTBK=l.map(e=>e.t).sort().pop()||'';if(S.view==='dash')render()}catch(x){}}
 function alerts(){
  const t=today(),out=[];
+ for(const c of clients){const r=c.rdv;if(r?.date&&r.date<t&&!done(c).some(s=>s.date>=r.date))out.push(['r',c,r.type+' prévue le '+fd(r.date)+' non faite : fixer une nouvelle date (onglet Séances > Reporter).'])}
  if(clients.length&&LASTBK!==null){const k=LASTBK?diff(t,LASTBK.slice(0,10)):null;if(k===null||k>7)out.push(['r',null,k===null?'Aucune sauvegarde n\'a encore été faite : onglet « Sauvegarde ».':'Dernière sauvegarde il y a '+k+' jours : faites-en une (onglet « Sauvegarde »).'])}
  for(const c of clients){
   const st=statut(c)[0],ci=ciState(c);
@@ -311,7 +329,7 @@ function alerts(){
 function nav(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view||(S.view==='file'&&b.dataset.v==='list')))}
 function render(){nav();const a=$('app');
  if(mode==='wait'){a.innerHTML='<div class="card">Connexion à la base partagée…</div>';return}
- a.innerHTML=({dash:vDash,list:vList,new:vNew,file:vFile,ref:vRef,save:vSave,act:vAct}[S.view]||vDash)();bpLive();fillNames();
+ a.innerHTML=({dash:vDash,list:vList,new:vNew,file:vFile,ref:vRef,save:vSave,act:vAct}[S.view]||vDash)();bpLive();bpLive2();fillNames();
  snapHot();
 }
 function vDash(){
@@ -319,7 +337,12 @@ function vDash(){
  const wk=clients.reduce((n,c)=>n+done(c).filter(s=>{const k=diff(t,s.date);return k>=0&&k<7}).length,0);
  const ent=clients.filter(c=>statut(c)[0]==='Entretien').length;
  const al=alerts();
+ const rdvJ=clients.filter(c=>c.rdv?.date===t),rdvD=clients.filter(c=>c.rdv?.date===addDays(t,1));
+ const ligne=c=>`<div class="al ${c.rdv.date===t?'':'g'}" style="cursor:default"><div class="row" style="justify-content:space-between"><span data-open="${E(c.id)}" style="cursor:pointer"><b>${E(nm(c))}</b> — ${E(c.rdv.type||'Séance')}${E(dim(c.rdv.date))}${c.rdv.reports?.length?' (reportée '+c.rdv.reports.length+' fois)':''}</span>
+  <span class="row">${waLink(c)?`<a class="btn wa" href="${E(waLink(c))}" target="_blank" rel="noopener" data-wa="${E(c.id)}">${c.rdv.rappel===t?'✓ Rappel envoyé':'Rappel WhatsApp'}</a>`:'<span class="hint">pas de téléphone</span>'}<button data-rep="${E(c.id)}">Reporter</button></span></div></div>`;
  return `<h2>Tableau de bord</h2>
+ <div class="card rdvc"><h3>Séances d'aujourd'hui (${rdvJ.length})</h3>${rdvJ.length?rdvJ.map(ligne).join(''):'<p class="hint">Aucune séance prévue aujourd\'hui.</p>'}
+ ${rdvD.length?`<h3 style="margin-top:14px">Demain (${rdvD.length})</h3>`+rdvD.map(ligne).join(''):''}</div>
  <div class="grid"><div class="card kpi"><b>${act.length}</b><span>clients en programme</span></div>
  <div class="card kpi"><b>${wk}</b><span>séances ces 7 derniers jours</span></div>
  <div class="card kpi"><b>${ent}</b><span>clients en entretien</span></div>
@@ -371,7 +394,9 @@ function tBilan(c){const b=c.bilan||{},p=PROG[c.programme];
  <div><label for="f_prog">Programme</label><select id="f_prog" data-f>${Object.entries(PROG).map(([k,x])=>`<option value="${k}" ${c.programme===k?'selected':''}>${E(x.n)}</option>`).join('')}</select></div>
  <div><label for="f_fmt">Format</label><select id="f_fmt" data-f><option value="8" ${c.format==8?'selected':''}>8 séances</option><option value="10" ${c.format==10?'selected':''}>10 séances</option></select></div>
  <div><label for="f_freq">Fréquence</label><select id="f_freq" data-f><option value="2" ${c.freq!=3?'selected':''}>2 / semaine</option><option value="3" ${c.freq==3?'selected':''}>3 / semaine</option></select></div>
- ${fld('f_deb','Date de début',c.debut,'date')}</div>
+ ${fld('f_deb','Date de début',c.debut,'date')}
+ <div><label for="f_ecart">Écart entre deux séances (jours)</label><input id="f_ecart" type="number" min="1" max="14" value="${E(c.ecart||2)}"></div></div>
+ ${7/ecart(c)>(c.freq||2)?'<p class="warn">Avec '+ecart(c)+' jours d\'écart, le rythme dépasse '+(c.freq||2)+' séances par semaine prévues pour ce programme.</p>':''}
  ${done(c).length?'<p class="warn">Des séances sont déjà enregistrées : changer de programme ou de format renumérote le plan.</p>':''}
  <label for="f_just">Justification écrite du choix de protocole (obligatoire, manuel §6)</label><textarea id="f_just" data-f>${E(c.just)}</textarea></div>
  <div class="card"><h3>Objectifs du client</h3>${p.obj.map((o,i)=>`<label class="chk"><input type="checkbox" data-obj="${i}" ${(c.obj||[]).includes(o)?'checked':''}> ${E(o)}</label>`).join('')}
@@ -400,7 +425,14 @@ function tSeances(c){
  let p1=0,p2=0;const rows=pl.map((x,i)=>{const r=x[0]==='P1'?++p1:++p2;return{n:i+1,proto:x[0],lo:x[1],hi:x[2],reco:typeReco(x[0],r),...(ss.find(s=>s.n===i+1&&!s.ent)||{})}});
  const ent=ss.filter(s=>s.ent);
  const nextN=(rows.find(r=>!r.date)||{}).n;
- return `${ok?'':'<div class="card warn">Séances bloquées : contre-indications à vérifier ou consentement manquant (onglet précédent).</div>'}
+ const r=c.rdv;
+ const rdvCard=`<div class="card rdvc"><h3>Prochaine séance</h3>${r?.date?`<p style="font-size:20px;margin:0 0 4px"><b>${E(fdj(r.date))}</b>${E(dim(r.date))} · ${E(r.type||'')}</p>
+  <p class="hint" style="margin:0 0 10px">${diff(r.date,today())===0?'Aujourd\'hui':diff(r.date,today())<0?'<span class="warn">Date dépassée : séance non faite ?</span>':'Dans '+diff(r.date,today())+' jour(s)'}${r.reports?.length?' · reportée '+r.reports.length+' fois':''}${r.rappel?' · rappel envoyé le '+E(fd(r.rappel)):''}</p>
+  <div class="row">${waLink(c)?`<a class="btn wa" href="${E(waLink(c))}" target="_blank" rel="noopener" data-wa="${E(c.id)}">Rappel WhatsApp</a>`:'<span class="hint">Ajoutez le téléphone du client (onglet Bilan) pour le rappel WhatsApp.</span>'}<button data-rep="${E(c.id)}">Reporter</button></div>`:'<p class="hint">Elle sera programmée automatiquement à l\'enregistrement de la séance, '+ecart(c)+' jours après.</p><button data-rep="'+E(c.id)+'">Fixer une date</button>'}
+  ${S.rep===c.id?`<div class="bp"><label for="r_date" style="margin-top:0">Nouvelle date</label><p class="hint" style="margin:0 0 4px">Le dimanche, le centre n'ouvre qu'à partir de 14 h.</p><input id="r_date" type="date" value="${E(r?.date&&r.date>=today()?addDays(r.date,1):addDays(today(),1))}">
+  <label for="r_mot">Motif</label>${'<select class="pk" data-pk="r_mot"><option value="">▾ Choisir un motif</option>'+['Client empêché','Client malade','Voyage','Fermeture du centre','Indisponibilité du praticien','Autre'].map(x=>`<option>${x}</option>`).join('')+'</select>'}<input id="r_mot" placeholder="Motif du report">
+  <div class="row" style="margin-top:8px"><button class="p" id="r_ok">Enregistrer la nouvelle date</button><button id="r_x">Annuler</button></div></div>`:''}</div>`;
+ return `${rdvCard}${ok?'':'<div class="card warn">Séances bloquées : contre-indications à vérifier ou consentement manquant (onglet précédent).</div>'}
  <div class="card ich"><h3>Intensité : cible et atteinte</h3>
  <div class="ileg"><span><i style="background:var(--c1)"></i>Prévu P1</span><span><i style="background:var(--c2)"></i>Prévu P2</span><span><i style="background:var(--gold);border-radius:50%;width:10px"></i>Atteint dans la cible</span><span><i style="background:var(--red);border-radius:50%;width:10px"></i>Au-dessus</span><span><i style="background:#7a8a89;border-radius:50%;width:10px"></i>En dessous</span></div>
  <div class="iax"><span></span><div>${[0,25,50,75,100].map(v=>`<span style="left:${v}%">${v}</span>`).join('')}</div><span style="text-align:end">%</span></div>
@@ -418,7 +450,7 @@ function sessCard(c,r,ok,isNext){
  const key=r.ent?'e'+r.n:'s'+r.n,ed=S.editN===key;
  const head=`<div class="row" style="justify-content:space-between"><h4>${r.ent?'Entretien '+r.n:'Séance '+r.n} · ${r.proto}${r.lo!=null?' · prévu '+r.lo+' → '+r.hi+' %':''}</h4>${r.date?`<span class="tag">${fd(r.date)}</span>`:isNext?'<span class="tag o">Prochaine</span>':''}</div>`;
  if(!ed){return `<div class="ss ${r.date?'done':isNext?'next':''}">${head}
-  ${r.date?`<p style="margin:6px 0">TYPE : <b>${E((r.types||[]).join(', ')||'—')}</b> · atteinte <b>${E(r.int??'—')} %</b> · tolérance <b>${E(TOL[r.tol]?.[0]||'—')}</b>${r.pos?'':' · <span class="warn">positionnement non coché</span>'}</p><p class="hint" style="margin:0">Opérateur : <b>${r.opId?'<span data-uid="'+E(r.opId)+'">…</span>':E(r.op||'non noté')}</b> · tension avant séance : <b>${r.sys?E(bpTxt(r.sys,r.dia)):'non saisie'}</b>${r.sys&&bpCls(r.sys,r.dia)?' · appréciation : <b class="'+(bpCls(r.sys,r.dia)[0]==='g'?'bpg':bpCls(r.sys,r.dia)[0]==='r'?'warn':'')+'">'+E(bpCls(r.sys,r.dia)[2])+'</b>':''}${r.pls?' · pouls '+E(r.pls)+'/min':''}</p>${r.obs?`<p class="hint">Obs. : ${E(r.obs)}</p>`:''}${r.res?`<p class="hint">Ressenti : « ${E(r.res)} »</p>`:''}${r.eff?`<p class="hint">Effets : ${E(r.eff)}</p>`:''}`:`<p class="hint">TYPE recommandés : ${E(r.reco)}</p>`}
+  ${r.date?`<p style="margin:6px 0">TYPE : <b>${E((r.types||[]).join(', ')||'—')}</b> · atteinte <b>${E(r.int??'—')} %</b> · tolérance <b>${E(TOL[r.tol]?.[0]||'—')}</b>${r.pos?'':' · <span class="warn">positionnement non coché</span>'}</p><p class="hint" style="margin:0">Opérateur : <b>${r.opId?'<span data-uid="'+E(r.opId)+'">…</span>':E(r.op||'non noté')}</b> · tension avant séance : <b>${r.sys?E(bpTxt(r.sys,r.dia)):'non saisie'}</b>${r.sys&&bpCls(r.sys,r.dia)?' · appréciation : <b class="'+(bpCls(r.sys,r.dia)[0]==='g'?'bpg':bpCls(r.sys,r.dia)[0]==='r'?'warn':'')+'">'+E(bpCls(r.sys,r.dia)[2])+'</b>':''}${r.pls?' · pouls '+E(r.pls)+'/min':''}${r.sys2?'<br>Tension après séance : <b>'+E(bpTxt(r.sys2,r.dia2))+'</b> · appréciation : <b class="'+(bpCls(r.sys2,r.dia2)?.[0]==='g'?'bpg':bpCls(r.sys2,r.dia2)?.[0]==='r'?'warn':'')+'">'+E(bpCls(r.sys2,r.dia2)?.[2]||'')+'</b>'+(r.pls2?' · pouls '+E(r.pls2)+'/min':''):''}</p>${r.obs?`<p class="hint">Obs. : ${E(r.obs)}</p>`:''}${r.res?`<p class="hint">Ressenti : « ${E(r.res)} »</p>`:''}${r.eff?`<p class="hint">Effets : ${E(r.eff)}</p>`:''}`:`<p class="hint">TYPE recommandés : ${E(r.reco)}</p>`}
   ${ok?`<button data-edit="${key}">${r.date?'Modifier':'Saisir la séance'}</button>`:''}</div>`}
  const d=S.sess;const prev=prevSess(c,r);
  const w=[];
@@ -444,6 +476,11 @@ function sessCard(c,r,ok,isNext){
  <label for="s_obs">Observation thérapeute</label>${pk('s_obs')}<textarea id="s_obs">${E(d.obs)}</textarea>
  <label for="s_res">Évolution ressentie (mots du client)</label>${pk('s_res')}<textarea id="s_res">${E(d.res)}</textarea>
  <label for="s_eff">Effets secondaires</label>${pk('s_eff')}<input id="s_eff" value="${E(d.eff)}">
+ <div class="bp"><b>Tension après la séance *</b><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+ <div><label for="s_sys2">Systolique</label><input id="s_sys2" inputmode="decimal" value="${E(d.sys2)}" placeholder="ex. 12"></div>
+ <div><label for="s_dia2">Diastolique</label><input id="s_dia2" inputmode="decimal" value="${E(d.dia2)}" placeholder="ex. 8"></div>
+ <div><label for="s_pls2">Pouls (/min)</label><input id="s_pls2" inputmode="numeric" value="${E(d.pls2)}"></div></div>
+ <p id="s_bpm2" class="hint"></p></div>
  ${w.map(x=>`<p class="warn">${E(x)}</p>`).join('')}
  <div class="row" style="margin-top:10px"><button class="p" id="s_ok">Enregistrer la séance</button><button id="s_x">Annuler</button>${r.date||r.ent?`<button class="d" id="s_del">Effacer</button>`:''}</div></div>`;
 }
@@ -520,7 +557,7 @@ function vSave(){
 function open(id){const c=clients.find(x=>x.id===id);if(!c)return;S.view='file';S.id=id;S.tab=S.tab||'bilan';S.draft=JSON.parse(JSON.stringify(c));S.editN=null;render();scrollTo(0,0)}
 function ask(t){return new Promise(r=>{$('dlgT').textContent=t;$('dlg').style.display='grid';$('dlgY').onclick=()=>{$('dlg').style.display='none';r(true)};$('dlgN').onclick=()=>{$('dlg').style.display='none';r(false)}})}
 function collect(){const c=S.draft;const g=i=>$(i)?$(i).value:undefined,set=(o,k,i)=>{const v=g(i);if(v!==undefined)o[k]=v};
- if(S.tab==='bilan'){set(c,'nom','f_nom');set(c,'age','f_age');set(c,'tel','f_tel');set(c,'prof','f_prof');set(c,'adr','f_adr');set(c,'ref','f_ref');set(c,'sexe','f_sexe');set(c,'debut','f_deb');set(c,'just','f_just');set(c,'autreObj','f_autre');
+ if(S.tab==='bilan'){set(c,'nom','f_nom');set(c,'age','f_age');set(c,'tel','f_tel');set(c,'prof','f_prof');set(c,'adr','f_adr');set(c,'ref','f_ref');set(c,'sexe','f_sexe');set(c,'debut','f_deb');c.ecart=+g('f_ecart')||2;set(c,'just','f_just');set(c,'autreObj','f_autre');
   c.programme=g('f_prog');c.format=+g('f_fmt');c.freq=+g('f_freq');
   const p=PROG[c.programme];c.obj=[...document.querySelectorAll('[data-obj]')].filter(x=>x.checked).map(x=>p.obj[+x.dataset.obj]).filter(Boolean);
   c.bilan=c.bilan||{};[['pb','b_pb'],['anc','b_anc'],['int','b_int'],['type','b_type'],['ff','b_ff'],['vol','b_vol'],['prot','b_prot'],['acc','b_acc'],['ant','b_ant'],['chir','b_chir'],['dl','b_dl'],['neuro','b_neuro'],['trt','b_trt'],['med','b_med']].forEach(([k,i])=>set(c.bilan,k,i))}
@@ -528,10 +565,16 @@ function collect(){const c=S.draft;const g=i=>$(i)?$(i).value:undefined,set=(o,k
  if(S.tab==='evol'){c.evol={s2:g('e_2'),s4:g('e_4'),s6:g('e_6'),fin:g('e_f'),sig:$('e_sig').checked,ff:g('e_ff'),vol:g('e_vol'),prot:g('e_prot'),app:g('e_app')}}
  if(S.tab==='maint'){const p=PROG[c.programme];c.hyg=[...document.querySelectorAll('[data-hyg]')].filter(x=>x.checked).map(x=>p.hyg[+x.dataset.hyg]);c.maint={sem:g('m_sem'),prochaine:g('m_next')}}
 }
-function readSess(){const d=S.sess;if(!d||!$('s_date'))return;d.date=$('s_date').value;d.int=$('s_int').value;d.pos=$('s_pos').checked;d.obs=$('s_obs').value;d.res=$('s_res').value;d.eff=$('s_eff').value;d.sys=$('s_sys').value;d.dia=$('s_dia').value;d.pls=$('s_pls').value}
+function readSess(){const d=S.sess;if(!d||!$('s_date'))return;d.date=$('s_date').value;d.int=$('s_int').value;d.pos=$('s_pos').checked;d.obs=$('s_obs').value;d.res=$('s_res').value;d.eff=$('s_eff').value;d.sys=$('s_sys').value;d.sys2=$('s_sys2').value;d.dia2=$('s_dia2').value;d.pls2=$('s_pls2').value;d.dia=$('s_dia').value;d.pls=$('s_pls').value}
 document.addEventListener('click',async e=>{
- const t=e.target.closest('button,[data-open],[data-go]');if(!t)return;
+ const t=e.target.closest('button,[data-open],[data-go],a[data-wa]');
+ if(t&&t.dataset.wa){const c=clients.find(x=>x.id===t.dataset.wa);if(c&&c.rdv){const cc=JSON.parse(JSON.stringify(c));cc.rdv.rappel=today();save(cc,'Rappel WhatsApp envoyé pour le '+fd(c.rdv.date)).then(()=>{if(S.view==='file'&&S.id===c.id)S.draft.rdv=cc.rdv})}return}if(!t)return;
  if(t.dataset.v&&t.closest('#nav')){S.view=t.dataset.v;S.draft=null;S.editN=null;render();return}
+ if(t.dataset.rep){const id=t.dataset.rep;if(S.view!=='file'||S.id!==id){S.tab='seances';open(id)}else S.tab='seances';S.rep=id;render();setTimeout(()=>$('r_date')?.scrollIntoView({block:'center'}),50);return}
+ if(t.id==='r_x'){S.rep=null;render();return}
+ if(t.id==='r_ok'){const c=S.draft,nd=$('r_date').value,mot=$('r_mot').value.trim();if(!nd){setBar('Choisissez la nouvelle date.',1);return}
+  const old=c.rdv?.date||'';c.rdv={...(c.rdv||{type:'Séance '+(done(c).filter(s=>!s.ent).length+1)}),date:nd,rappel:null,reports:[...(c.rdv?.reports||[]),...(old?[{de:old,a:nd,motif:mot,t:new Date().toISOString()}]:[])]};
+  S.rep=null;await save(JSON.parse(JSON.stringify(c)),old?'Séance reportée du '+fd(old)+' au '+fd(nd)+(mot?' ('+mot+')':''):'Date de séance fixée au '+fd(nd));render();return}
  if(t.dataset.go){S.view=t.dataset.go;render();return}
  if(t.dataset.open){S.tab='bilan';open(t.dataset.open);return}
  if(t.id==='disc'){disc=!disc;try{localStorage.setItem('cmetsi-disc',disc?'1':'0')}catch(x){}t.textContent='Mode discret : '+(disc?'oui':'non');render();return}
@@ -541,7 +584,7 @@ document.addEventListener('click',async e=>{
  if(t.id==='fsave'){collect();await save(JSON.parse(JSON.stringify(S.draft)));render();return}
  if(t.id==='fdel'){if(await ask('Supprimer définitivement le dossier de '+(S.draft.nom||'ce client')+' ? Cette action ne peut pas être annulée.')){await remove(S.draft.id);S.view='list';S.draft=null;render()}return}
  if(t.dataset.edit){collect();const k=t.dataset.edit,ent=k[0]==='e',n=+k.slice(1);const s=(S.draft.seances||[]).find(x=>x.n===n&&!!x.ent===ent)||{};
-  S.sess={pre:{...(s.pre||{})},op:s.op||'',opId:s.opId||'',sys:s.sys||'',dia:s.dia||'',pls:s.pls||'',date:s.date||today(),int:s.int??'',types:[...(s.types||[])],tol:s.tol||'',pos:!!s.pos,obs:s.obs||'',res:s.res||'',eff:s.eff||''};S.editN=k;render();return}
+  S.sess={sys2:s.sys2||'',dia2:s.dia2||'',pls2:s.pls2||'',pre:{...(s.pre||{})},op:s.op||'',opId:s.opId||'',sys:s.sys||'',dia:s.dia||'',pls:s.pls||'',date:s.date||today(),int:s.int??'',types:[...(s.types||[])],tol:s.tol||'',pos:!!s.pos,obs:s.obs||'',res:s.res||'',eff:s.eff||''};S.editN=k;render();return}
  if(t.dataset.ty){readSess();const a=S.sess.types,i=a.indexOf(t.dataset.ty);i<0?a.push(t.dataset.ty):a.splice(i,1);render();return}
  if(t.dataset.pre){readSess();S.sess.pre[t.dataset.pre]=t.dataset.v==='1';render();return}
  if(t.dataset.tol){readSess();S.sess.tol=t.dataset.tol;render();return}
@@ -551,12 +594,14 @@ document.addEventListener('click',async e=>{
   if(PRE.some(([k])=>d.pre[k]!==false)&&bad('Répondez aux 3 questions de vérification avant séance.'))return;
   if(!d.date&&bad('Indiquez la date de la séance.'))return;
   if((!d.sys||!d.dia)&&bad('Saisissez la tension (systolique et diastolique) avant d\'enregistrer la séance.'))return;
+  if((!d.sys2||!d.dia2)&&bad('Saisissez la tension après la séance avant d\'enregistrer.'))return;
   d.opId=ME||d.opId||''}
  if(t.id==='s_ok'||t.id==='s_del'){if(t.id==='s_del')readSess();const k=S.editN,ent=k[0]==='e',n=+k.slice(1),c=S.draft;c.seances=(c.seances||[]).filter(x=>!(x.n===n&&!!x.ent===ent));
-  if(t.id==='s_ok'){const pl=plan(c)[n-1];c.seances.push({n,ent:ent||undefined,proto:ent?'P2':pl?.[0],...S.sess})}
+  if(t.id==='s_ok'){const pl=plan(c)[n-1];c.seances.push({n,ent:ent||undefined,proto:ent?'P2':pl?.[0],...S.sess});
+   const last=done(c).map(x=>x.date).sort().pop();if(S.sess.date===last){c.rdv=rdvAfter(c,S.sess.date,ent);if(c.rdv)setTimeout(()=>setBar('Séance enregistrée. Prochaine séance programmée le '+fdj(c.rdv.date)+dim(c.rdv.date)+'.'),600)}}
   else if(!await ask('Effacer cette séance ?'))return;
   S.editN=null;await save(JSON.parse(JSON.stringify(c)));render();return}
- if(t.id==='addEnt'){collect();const c=S.draft;c.seances=c.seances||[];const n=c.seances.filter(s=>s.ent).length+1;S.sess={pre:{},op:'',opId:'',sys:'',dia:'',pls:'',date:today(),int:'',types:['AM-Sine'],tol:'',pos:false,obs:'',res:'',eff:''};c.seances.push({n,ent:true,proto:'P2'});S.editN='e'+n;render();return}
+ if(t.id==='addEnt'){collect();const c=S.draft;c.seances=c.seances||[];const n=c.seances.filter(s=>s.ent).length+1;S.sess={sys2:'',dia2:'',pls2:'',pre:{},op:'',opId:'',sys:'',dia:'',pls:'',date:today(),int:'',types:['AM-Sine'],tol:'',pos:false,obs:'',res:'',eff:''};c.seances.push({n,ent:true,proto:'P2'});S.editN='e'+n;render();return}
  if(t.id==='pdf'){collect();const c=JSON.parse(JSON.stringify(S.draft));await save(c);const m=$('pdfm');m.textContent='Préparation du rapport…';
   try{await rapport(c);m.textContent='Rapport prêt.'}catch(x){m.textContent='Échec : '+(x?.message||x?.code||x)}return}
  if(t.id==='exp'){const data=JSON.stringify({app:'CMET Soins Intimes',date:new Date().toISOString(),clients},null,1);
@@ -567,8 +612,14 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;c
 async function fillNames(){const els=[...document.querySelectorAll('[data-uid]')];if(!els.length)return;
  if(!USER){els.forEach(e=>e.textContent='compte '+e.dataset.uid.slice(0,6));return}
  try{const ids=[...new Set(els.map(e=>e.dataset.uid))],ps=await USER.profiles(ids);els.forEach(e=>{const n=ps?.[e.dataset.uid]?.name;e.textContent=n||(e.dataset.uid===ME?'vous':'compte '+e.dataset.uid.slice(0,6))})}catch(x){}}
+function bpLive2(){const m=$('s_bpm2');if(!m)return;const b=bpCls($('s_sys2').value,$('s_dia2').value);m.className='hint'+(b?' '+b[0]:'');
+ if(!b){m.textContent='Reprenez la tension quelques minutes après la séance.';return}
+ const dv=mm($('s_sys2').value)-mm($('s_sys').value),dd=mm($('s_dia2').value)-mm($('s_dia').value),avant=mm($('s_sys').value)&&mm($('s_dia').value);
+ const big=avant&&(Math.abs(dv)>=20||Math.abs(dd)>=10);
+ m.innerHTML='<span style="font-size:18px">Appréciation : '+E(b[2])+'</span><br>'+E(bpTxt($('s_sys2').value,$('s_dia2').value))+(avant?' · variation '+(dv>=0?'+':'')+dv+'/'+(dd>=0?'+':'')+dd+' mmHg':'')+(big?'<br><b>Variation importante par rapport à avant la séance : garder le client au repos et reprendre la tension avant son départ.</b>':'');
+ if(big&&b[0]==='g')m.className='hint o'}
 function bpLive(){const m=$('s_bpm');if(!m)return;const b=bpCls($('s_sys').value,$('s_dia').value);m.className='hint'+(b?' '+b[0]:'');m.innerHTML=b?'<span style="font-size:18px">Appréciation : '+E(b[2])+'</span><br>'+E(bpTxt($('s_sys').value,$('s_dia').value))+' — '+E(b[1].split(' : ').slice(1).join(' : ')||b[1]):'Saisissez la tension en cmHg (12/8) ou en mmHg (120/80).'}
-document.addEventListener('input',e=>{if(e.target.id==='s_sys'||e.target.id==='s_dia')bpLive()});
+document.addEventListener('input',e=>{if(/^s_(sys|dia)2?$/.test(e.target.id)){bpLive();bpLive2()}});
 document.addEventListener('change',async e=>{
  if(e.target.id==='a_who'||e.target.id==='a_per'){S.af.who=$('a_who').value;S.af.per=$('a_per').value;loadAct();return}
  if(e.target.classList.contains('pk')){const f=$(e.target.dataset.pk),v=e.target.value;e.target.value='';if(!f||!v)return;
